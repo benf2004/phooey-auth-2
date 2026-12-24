@@ -1,6 +1,6 @@
 # Phooey Auth service contract
 
-This development preview uses the [machine-readable contract](api/openapi.json) for **31 HTTP operations on 30 paths**. The two operation status and cancellation paths each support two kinds of request. The client libraries expose 33 actions. The planned service origin is `https://auth2.phooey.foo/v1`. For local testing use the loopback Worker in the [setup instructions](README.md).
+This development preview uses the [machine-readable contract](api/openapi.json) for **31 HTTP operations on 30 paths**. The two operation status and cancellation paths each support two kinds of request. The client libraries expose 33 actions. The planned service origin is `https://auth.phooey.foo/v1`. For local testing use the loopback Worker in the [setup instructions](README.md).
 
 ## Upgrading this preview
 

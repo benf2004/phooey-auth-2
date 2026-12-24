@@ -504,7 +504,7 @@ export class Account extends Counters {
       if (!this.charge('mail', 5)) return fail(429)
       const key = random(),
         expires = now + 900000
-      const link = 'https://auth2.phooey.foo/sign-in/link#' + route + '.' + key
+      const link = 'https://auth.phooey.foo/sign-in/link#' + route + '.' + key
       const name = 'link:' + (await sha(key))
       const sent = await this.send(
         input,
@@ -1237,7 +1237,7 @@ export default {
       })
     }
     if (!serving(env.SERVICE_MODE, local)) return response(fail(503))
-    if (!local && (env.LOCAL_PREVIEW !== '0' || url.origin !== 'https://auth2.phooey.foo'))
+    if (!local && (env.LOCAL_PREVIEW !== '0' || url.origin !== 'https://auth.phooey.foo'))
       return response(fail(403))
     if (!env.ROUTE_KEY || !env.LIMIT_KEY) return response(fail(503))
     const scope = ctx.exports as unknown as Namespaces

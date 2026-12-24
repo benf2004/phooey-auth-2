@@ -4,8 +4,8 @@
 <dict>
 	<key>com.apple.developer.associated-domains</key>
 	<array>
-		<string>applinks:auth2.phooey.foo</string>
-		<string>webcredentials:auth2.phooey.foo</string>
+		<string>applinks:auth.phooey.foo</string>
+		<string>webcredentials:auth.phooey.foo</string>
 	</array>
 	<key>com.apple.developer.authentication-services.autofill-credential-provider</key>
 	<true/>

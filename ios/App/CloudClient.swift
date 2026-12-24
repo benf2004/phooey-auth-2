@@ -152,7 +152,7 @@ struct CloudClient {
       CommandLine.arguments.contains("-test-worker")
       ? "http://127.0.0.1:8796" : "http://127.0.0.1:8794"
   #else
-    static let origin = "https://auth2.phooey.foo"
+    static let origin = "https://auth.phooey.foo"
   #endif
   final class NoRedirect: NSObject, URLSessionTaskDelegate {
     func urlSession(

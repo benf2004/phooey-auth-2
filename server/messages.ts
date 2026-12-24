@@ -35,7 +35,7 @@ export function verification(to: string, code: string): EmailMessageBuilder {
   }
 }
 export function selection(to: string, link: string): EmailMessageBuilder {
-  if (!/^https:\/\/auth2\.phooey\.foo\/sign-in\/link#[0-9a-f]{64}\.[0-9a-f]{64}$/.test(link))
+  if (!/^https:\/\/auth\.phooey\.foo\/sign-in\/link#[0-9a-f]{64}\.[0-9a-f]{64}$/.test(link))
     throw Error()
   const subject = 'Continue to Phooey Auth'
   const purpose =

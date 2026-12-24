@@ -14,7 +14,7 @@
     "extensions:local": "node extension/build.mjs --local",
     "contract": "node api/generate.mjs",
     "check": "node core/artifacts.mjs && node api/generate.mjs --check && tsc -p server && npm test",
-    "release": "npm run types && npm run check && npm run build && npm run extensions && cd server && vite build && cd ../site && vite build && cd ../mail && vite build && cd .. && node tests/delivery.mjs && npm run test:operations",
+    "release": "npm run types && npm run check && npm run build && npm run extensions && cd server && vite build && cd ../site && vite build && cd ../mail && vite build && cd ../redirects && vite build && cd .. && node tests/delivery.mjs && npm run test:operations",
     "test:operations": "node tests/quotas.mjs && node tests/retention.mjs && node tests/maintenance.mjs",
     "types": "cd server && cf workers types && cd ../mail && cf workers types"
   },

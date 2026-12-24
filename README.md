@@ -6,6 +6,14 @@ Independent authenticator for iPhone, iPad and web, with live web companions for
 
 **Preview upgrade.** Back up unsynced edits and resolve any outstanding password or recovery operation first. Update the Worker, web app and Apple app together. The HTTP interface has moved to `/v1/`. Older `/api/` requests are rejected. Close older tabs and sign in again. Old tab resume records expire with this update. The Apple app and provider upgrade their shared SQLite database from schema 1 to 2 on first access. Earlier preview binaries cannot open schema 2. This upgrade preserves the encrypted packets and rebuilds the index from the approved labels and domains. Portable v2 backups remain compatible. Existing preview accounts keep their previous key records until a password change or recovery creates the new records.
 
+## Hosted app
+
+[Open Auth](https://auth.phooey.foo/) · [Sample vault](https://auth.phooey.foo/#demo) · [Website and downloads](https://getauth.phooey.foo/#downloads)
+
+The original Authenticator used a separate account system. Signing in here does not import its data. Browser profiles and unsynced changes also stay on their original origin. Install extension 0.2.1 or later and approve the new host permission. Cloud accounts created in the numbered Auth preview use the same backend and can sign in again.
+
+Deploy the app from `server`, the public site from `site`, and the mail consumer from `mail`. Keep the existing account namespaces and routing secrets. The separate `redirects` Worker handles bookmarks on the two numbered hosts. It has no account bindings and rejects API traffic.
+
 ## Open the preview
 
 [Explore sample accounts](http://127.0.0.1:8794/#demo) · [Sign in](http://127.0.0.1:8794/sign-in) · [Create an account](http://127.0.0.1:8794/sign-up) · [Product site](http://127.0.0.1:8795/)
@@ -62,7 +70,7 @@ The generated Xcode project is included. If changing the file list, regenerate f
 
 ## Extensions
 
-See [extension installation and updates](extension/README.md) for version 0.2.0. Run `npm run extensions`. Chrome uses **Extensions → Developer mode → Load unpacked** and the packages/chrome directory. In Firefox use **about:debugging → This Firefox → Load Temporary Add-on** and the packages/firefox manifest. Firefox signing is pending. Update by replacing the unpacked files and reloading the existing extension, then unlock again. Keep the original backup file.
+See [extension installation and updates](extension/README.md) for version 0.2.1. Run `npm run extensions`. Chrome uses **Extensions → Developer mode → Load unpacked** and the packages/chrome directory. In Firefox use **about:debugging → This Firefox → Load Temporary Add-on** and the packages/firefox manifest. Firefox signing is pending. Update by replacing the unpacked files and reloading the existing extension, then unlock again. Keep the original backup file.
 
 Keep an unlocked Phooey Auth tab in the current browser window. Open the extension to choose a profile and copy or fill a code. Locking the popup locks that web vault. Changes appear as the web app receives them. The extension stores no file or unlock key. To test with the local web server, build separate loopback packages with **npm run extensions:local** and load packages/local/chrome or packages/local/firefox. The regular builds use the configured HTTPS host.
 
@@ -119,7 +127,7 @@ The browser UI is in src/main.js and src/cloud-ui.js. The web app uses src/share
 - On iOS and the web, signing in after a password change while local edits are pending opens **Unsynced edits**. Select **Later** to preserve the encrypted copy on this device. Export it with the previous password and verify that the file opens before reloading. On the web, reopen this screen from Security. On iOS, select the affected profile. Reloading requires the current cloud session or a new sign-in. It replaces the previous local copy and locks the vault. Device unlock and suggestions need to be enabled again.
 - Recovery is independent of export. Saving a recovery code leaves the previous one active until activation. Consumption rotates keys and revokes prior sessions. A reserved operation and sealed receipt allow an identical retry. A new password does not change older portable exports.
 - PHOOEY2 encodes the 32-byte account locator, 16-byte owner UUID, 16-byte slot UUID, 4-byte big-endian generation and 32 random secret bytes. The payload uses lowercase hexadecimal for the checksum input. The first four bytes of SHA-256 over the ASCII prefix `PHOOEY2-` followed by that input detect transcription errors. Display groups contain eight uppercase hex digits. The checksum grants no access. Activation requires a fresh server challenge, proof of the slot key and the vault signature. The early PA1 preview reader is separate from the unavailable historical PHOOEY1 format.
-- The typed configurations live in server/cloudflare.config.ts, site/cloudflare.config.ts and mail/cloudflare.config.ts. Configured origins are auth2.phooey.foo and getauth2.phooey.foo. Production requires independent random ROUTE_KEY and LIMIT_KEY secrets, LOCAL_PREVIEW set to 0, SERVICE_MODE set to active after the [service checks](OPERATIONS.md), the actual APPLE_TEAM_ID, a verified outbound sender codes@notify2.phooey.foo and MAIL binding. Configure the separate Queue consumer and EMAIL_ZONE_ID using the [email delivery runbook](MAIL.md). Protect routing-key continuity. Provision only in an isolated account with a tested recovery plan. Apple signing and store distribution are separate steps.
+- The typed configurations live in server/cloudflare.config.ts, site/cloudflare.config.ts and mail/cloudflare.config.ts. Configured origins are auth.phooey.foo and getauth.phooey.foo. Production requires independent random ROUTE_KEY and LIMIT_KEY secrets, LOCAL_PREVIEW set to 0, SERVICE_MODE set to active after the [service checks](OPERATIONS.md), the actual APPLE_TEAM_ID, a verified outbound sender codes@notify2.phooey.foo and MAIL binding. Configure the separate Queue consumer and EMAIL_ZONE_ID using the [email delivery runbook](MAIL.md). Protect routing-key continuity. Provision only in an isolated account with a tested recovery plan. Apple signing and store distribution are separate steps.
 - Treat plaintext transfers and recovery files as highly sensitive. The code list, clipboard, exported files and system suggestion records expose different information. Clearing browser storage or deleting an unbacked local vault can lose access permanently.
 
 ## Third-party material

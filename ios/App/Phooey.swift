@@ -479,7 +479,7 @@ struct RootView: View {
       }
     }
     .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
-      guard let url = activity.webpageURL, url.scheme == "https", url.host == "auth2.phooey.foo",
+      guard let url = activity.webpageURL, url.scheme == "https", url.host == "auth.phooey.foo",
         url.path == "/sign-in/link", url.port == nil,
         let fragment = url.fragment, fragment.wholeMatch(of: /[a-f0-9]{64}\.[a-f0-9]{64}/) != nil
       else { return }

@@ -117,7 +117,7 @@ try {
     row,
   ]
   const htmlApp = await fixture(accounts)
-  await context.route('https://auth2.phooey.foo/**', (r) =>
+  await context.route('https://auth.phooey.foo/**', (r) =>
     r.fulfill({ contentType: 'text/html', body: htmlApp }),
   )
   await context.route('https://cdn.brandfetch.io/**', (r) =>

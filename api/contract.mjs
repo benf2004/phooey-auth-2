@@ -293,7 +293,7 @@ export default {
     description:
       'The vault payload is encrypted on the client. The service also processes account identifiers, authentication proofs and sync metadata. Body limits are 2,100,000 UTF-8 bytes. Browser state uses a dynamic __Host-pa-{session} cookie. Apple requests omit cookies and send X-Client apple. Operational capabilities are scoped headers. Requests use the exact origin and accept no query parameters. See API.md for conditional writes and replay.',
   },
-  servers: [{ url: 'https://auth2.phooey.foo/v1' }],
+  servers: [{ url: 'https://auth.phooey.foo/v1' }],
   paths,
   components: {
     schemas,

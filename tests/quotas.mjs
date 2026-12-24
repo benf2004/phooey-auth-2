@@ -5,7 +5,7 @@ import { randomBytes } from 'node:crypto'
 import { setTimeout as wait } from 'node:timers/promises'
 import { worker } from './worker-runtime.mjs'
 
-const origin = 'https://auth2.phooey.foo'
+const origin = 'https://auth.phooey.foo'
 const key = () => randomBytes(32).toString('hex')
 const env = { ROUTE_KEY: key(), LIMIT_KEY: key(), LOCAL_PREVIEW: '0', SERVICE_MODE: 'active' }
 const left = 900000 - (Date.now() % 900000)

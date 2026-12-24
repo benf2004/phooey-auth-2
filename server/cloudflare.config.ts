@@ -2,7 +2,7 @@ import { defineConfig, bindings, exports } from 'cf/config'
 import * as entrypoint from './worker.ts' with { type: 'cf-worker' }
 export default defineConfig({
   worker: {
-    domains: ['auth2.phooey.foo'],
+    domains: ['auth.phooey.foo'],
     name: 'phooey-auth-2',
     compatibilityDate: '2026-12-01',
     compatibilityFlags: ['nodejs_compat'],

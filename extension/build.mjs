@@ -25,7 +25,7 @@ const origin = local
   ? 'http://127.0.0.1:8794'
   : integration
     ? 'http://127.0.0.1:8796'
-    : 'https://auth2.phooey.foo'
+    : 'https://auth.phooey.foo'
 const folder = local ? 'packages/local' : integration ? 'packages/integration' : 'packages'
 for (const browser of ['chrome', 'firefox']) {
   const out = folder + '/' + browser
@@ -65,7 +65,7 @@ for (const browser of ['chrome', 'firefox']) {
     icons: { 128: 'assets/icon128.png' },
     name: local || integration ? 'Phooey Auth · Local preview' : 'Phooey Auth',
     host_permissions: [origin.replace(/:\d+$/, '') + '/*'],
-    version: '0.2.0',
+    version: '0.2.1',
     action: { default_popup: 'popup.html' },
     permissions: ['activeTab', 'storage', 'scripting', ...(firefox ? ['clipboardWrite'] : [])],
     content_security_policy: {

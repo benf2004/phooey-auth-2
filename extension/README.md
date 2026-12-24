@@ -1,4 +1,4 @@
-# Phooey Auth browser extensions · 0.2.0
+# Phooey Auth browser extensions · 0.2.1
 
 Chrome and Firefox show codes from an unlocked Phooey Auth web tab in the same window. Sign in and manage accounts in the web app. Changes appear in the popup as soon as the selected tab has them. The popup has no password field, backup importer or independent lock timer.
 
@@ -6,7 +6,7 @@ Chrome and Firefox show codes from an unlocked Phooey Auth web tab in the same w
 
 - **Chrome.** Extract the Chrome ZIP into its own folder. Enable Developer mode in Extensions and choose Load unpacked. Select the folder containing manifest.json.
 - **Firefox 140 or newer.** Extract the unsigned Firefox ZIP. Open about:debugging, choose This Firefox, then Load Temporary Add-on and select manifest.json. This developer installation may disappear after restart.
-- **Permissions.** Allow the extension to access https://auth2.phooey.foo. The production packages work only with this host. The separate local preview builds use http://127.0.0.1:8794 and require the local web server. Never enter real credentials in a preview.
+- **Permissions.** Allow the extension to access https://auth.phooey.foo. The production packages work only with this host. The separate local preview builds use http://127.0.0.1:8794 and require the local web server. Never enter real credentials in a preview.
 - **Updates.** Verify checksums.txt and replace the contents of the dedicated folder with the new ZIP. Reload the extension. The upgrade clears old session unlocks. It leaves an existing encrypted file untouched. This version never opens it. Keep your original exports if you need them for recovery.
 
 Open Phooey Auth, unlock a profile and leave the tab open. Open the toolbar on the site where you need a code. If several vaults are unlocked, select one. Use the profile name to change tabs. The popup never merges results. If the app locks or closes, open it and unlock again. Choose Refresh to recheck the destination and request a sync. An unlocked offline web tab can supply codes while disconnected.

@@ -94,7 +94,7 @@ const mf = new Miniflare(
     ],
   }),
 )
-const origin = 'https://auth2.phooey.foo'
+const origin = 'https://auth.phooey.foo'
 async function post(path, data, expected = 200) {
   const { route, key, ...fields } = data
   const body = JSON.stringify(fields)
@@ -215,7 +215,7 @@ try {
   await verify(d, 410)
   messageId = key()
   assert.deepEqual(await post('login/link/request', { email: another }), {})
-  assert.match(sent.text, /https:\/\/auth2\.phooey\.foo\/sign-in\/link#[a-f0-9]{64}\.[a-f0-9]{64}/)
+  assert.match(sent.text, /https:\/\/auth\.phooey\.foo\/sign-in\/link#[a-f0-9]{64}\.[a-f0-9]{64}/)
   assert(sent.html.includes(sent.text.split('\n\n')[1]))
   await post('signup/send', { email: 'bad..mail@example.test' }, 400)
   console.log('Complaint invalidation, single-use link template and mailbox validation passed.')

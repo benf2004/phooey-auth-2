@@ -62,7 +62,7 @@ Use the original lowercase **phooey!** artwork with its joined o’s and curled 
 
 ### Navigation and first use
 
-At getauth2.phooey.foo, show **Get started** and **Sign in** with a separate **Open Phooey** shortcut. Use the destinations in section 1. An installed web app starts at the profile selector or welcome. Explicit signup, sign-in and recovery links always open the requested action. Put a link back to the public site on access screens. Keep the return URL fixed.
+At getauth.phooey.foo, show **Get started** and **Sign in** with a separate **Open Phooey** shortcut. Use the destinations in section 1. An installed web app starts at the profile selector or welcome. Explicit signup, sign-in and recovery links always open the requested action. Put a link back to the public site on access screens. Keep the return URL fixed.
 
 On iOS, offer **Use on this device**, **Sign in**, **Create account** and **Restore backup**. A device-only profile can reach its first code without email, a vault password or a network. From the first empty vault, make **Add account** the main action and **Import accounts** secondary. Keep **Add profile** in the switcher. Settings show the current profile name and, for cloud profiles, the verified email above every security action.
 
@@ -112,8 +112,8 @@ Use a dedicated Cloudflare account or an isolated project with its own API token
 
 | Component | Authority and boundary |
 | --- | --- |
-| getauth2.phooey.foo | Public Worker with Static Assets only. Help, feature tour, download links, checksums, extension instructions, source and notices. No API binding, credentials, authenticated fetches or shared service worker. |
-| auth2.phooey.foo | App Worker serves versioned web assets, manifest, universal links and the same-origin /v1 API. Route API and association paths before the SPA fallback. No cached account HTML, challenges, redirects or API responses. |
+| getauth.phooey.foo | Public Worker with Static Assets only. Help, feature tour, download links, checksums, extension instructions, source and notices. No API binding, credentials, authenticated fetches or shared service worker. |
+| auth.phooey.foo | App Worker serves versioned web assets, manifest, universal links and the same-origin /v1 API. Route API and association paths before the SPA fallback. No cached account HTML, challenges, redirects or API responses. |
 | AccountDO | Internal RPC only. One deterministic object per normalized email. Handles signup challenges even before account creation, identity, login proofs, sessions, vault, recovery, security operations and account limits. SQLite is the only authority for these records. |
 | NetworkLimitDO | Separate object per keyed digest of the trusted client address. Maintains an atomic fixed-window counter across routes and edge locations. Receives no account or vault payload. |
 | Email Sending | Restricted sender binding for Auth transactional mail. Paid plan for arbitrary recipients. HTML and plain text, no link tracking, remote pixels or third-party templates. Process delivery failure events with message-ID matching. |
@@ -392,7 +392,7 @@ The new portable writer must be versioned separately from the internal snapshot.
 
 ### Service contract
 
-All routes below are relative to **https://auth2.phooey.foo/v1**. Use JSON over TLS. Send credentials only in authorized headers or secure cookies. Return Cache-Control no-store, strict origin checks, a restrictive referrer policy and a random request ID. The app chooses a profile locally. The server resolves authority from the verified handle and checks the expected account and vault in the object. Caller-provided IDs are never authorization.
+All routes below are relative to **https://auth.phooey.foo/v1**. Use JSON over TLS. Send credentials only in authorized headers or secure cookies. Return Cache-Control no-store, strict origin checks, a restrictive referrer policy and a random request ID. The app chooses a profile locally. The server resolves authority from the verified handle and checks the expected account and vault in the object. Caller-provided IDs are never authorization.
 
 | Method and route group | Contract |
 | --- | --- |
@@ -481,8 +481,8 @@ Each run records build, OS, client, fixture identifier, expected outcome and red
 
 ### Public site and entry points
 
-- The public site at `getauth2.phooey.foo` explains how to add, find, copy, sync, recover, and export codes. Show fictional examples only. Distinguish account-free use on Apple devices from cloud signup on the web.
-- **Get started** opens `auth2.phooey.foo/sign-up`. **Sign in** and **Open Phooey** open `auth2.phooey.foo/sign-in`. Offer a return to the public site from web account access. Support standalone launch of the web app.
+- The public site at `getauth.phooey.foo` explains how to add, find, copy, sync, recover, and export codes. Show fictional examples only. Distinguish account-free use on Apple devices from cloud signup on the web.
+- **Get started** opens `auth.phooey.foo/sign-up`. **Sign in** and **Open Phooey** open `auth.phooey.foo/sign-in`. Offer a return to the public site from web account access. Support standalone launch of the web app.
 - Provide feature and download sections. List the web app, the iPhone/iPad preview, and separate Chrome and Firefox downloads for manual installation. Explain live tab access and web locking. Keep licenses and source materials available.
 - The public site has no access to account operations or vault data.
 

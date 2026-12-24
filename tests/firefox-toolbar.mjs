@@ -15,7 +15,7 @@ const id = 'auth@phooey.foo'
 const fixture = join(profile, 'toolbar')
 await cp(resolve('packages/firefox'), fixture, { recursive: true })
 const manifest = JSON.parse(await readFile(join(fixture, 'manifest.json'), 'utf8'))
-assert.deepEqual(manifest.host_permissions, ['https://auth2.phooey.foo/*'])
+assert.deepEqual(manifest.host_permissions, ['https://auth.phooey.foo/*'])
 manifest.host_permissions = [
   ...manifest.host_permissions,
   'https://example.test/*',

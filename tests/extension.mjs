@@ -32,20 +32,20 @@ try {
   const html = await fixture([row], 'Personal')
   const otherHtml = await fixture([second], 'Business')
   await context.route('https://cdn.brandfetch.io/**', (r) => r.abort())
-  await context.route('https://auth2.phooey.foo/**', (r) =>
+  await context.route('https://auth.phooey.foo/**', (r) =>
     r.fulfill({
       contentType: 'text/html',
       body: r.request().url().endsWith('/other') ? otherHtml : html,
     }),
   )
-  await context.route('https://auth2.phooey.foo.example.test/**', (r) =>
+  await context.route('https://auth.phooey.foo.example.test/**', (r) =>
     r.fulfill({ contentType: 'text/html', body: html }),
   )
   await worker.evaluate(async () => {
     await chrome.storage.local.set({ backup: { text: 'unused legacy ciphertext' } })
   })
   const unrelated = context.pages()[0]
-  await unrelated.goto('https://auth2.phooey.foo.example.test/')
+  await unrelated.goto('https://auth.phooey.foo.example.test/')
   await page.goto(path)
   await locked()
   await page.evaluate(() => {

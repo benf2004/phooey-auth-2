@@ -2,14 +2,14 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>phooey! auth · Your sign-in codes</title><link rel="icon" href="./assets/icon128.png"><link rel="stylesheet" href="./site.css"><script src="./site.js" defer></script></head>
 <body><div class="wrap">
 <header><a class="brand" href="./"><img src="./assets/phooey.svg" alt="phooey!"><img src="./assets/phooey-dark.svg" alt="phooey!">auth</a>
-<nav><a href="#guide">How it works</a><a href="#downloads">Downloads</a><a href="https://auth2.phooey.foo/sign-in" class="pill">Open Phooey <span aria-hidden="true">↗</span></a>
+<nav><a href="#guide">How it works</a><a href="#downloads">Downloads</a><a href="https://auth.phooey.foo/sign-in" class="pill">Open Phooey <span aria-hidden="true">↗</span></a>
 <button id="theme" aria-label="Switch to Midnight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 13a9 9 0 1 1-10-10 7.6 7.6 0 0 0 10 10Z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button></nav></header>
 <main>
 <section class="hero"><div class="intro">
 <img class="symbol" src="./assets/icon128.png" alt="" width="70" height="70">
 <h1>Your sign-in codes,<br><em>one tap away.</em></h1>
 <p>Scan a setup code, find the right account and tap anywhere on the row to copy. On iPhone and iPad, AutoFill can enter the code for you.</p>
-<div class="actions"><a class="primary" href="https://auth2.phooey.foo/sign-up">Get started</a><a class="secondary" href="https://auth2.phooey.foo/sign-in">Sign in</a></div>
+<div class="actions"><a class="primary" href="https://auth.phooey.foo/sign-up">Get started</a><a class="secondary" href="https://auth.phooey.foo/sign-in">Sign in</a></div>
 <small>Development preview · Use sample accounts only</small>
 </div>
 <figure><div class="device"><img src="./assets/iPhone-Spacious.png" alt="Spacious code list in Mist, with fictional accounts" width="1206" height="2622"><img src="./assets/iPhone-Compact.png" alt="Compact list in Midnight, with the same fictional accounts" width="1206" height="2622"></div></figure></section>
@@ -21,11 +21,11 @@
 <details><summary>How do I move or back up my codes?</summary><p>Choose Import and export, then save an encrypted backup of each profile. A backup captures that moment. Later changes need a new export. A local vault can be lost if you remove the app without a backup.</p></details>
 <details><summary>What information leaves my device?</summary><p>For sync, the service receives your email, session details, encrypted contents and request metadata. The app requests the same set of public service logos from Brandfetch for everyone. It can see your network address and the app origin. Account names and setup keys stay on your device. You control which labels and domains are shared with iOS for suggestions.</p></details></section>
 <section id="downloads"><h2>Choose your device</h2>
-<div class="option"><div><h3>Web</h3><p>Sign in to a synced profile in your browser.</p></div><a href="https://auth2.phooey.foo/sign-in">Open web app ↗</a></div>
+<div class="option"><div><h3>Web</h3><p>Sign in to a synced profile in your browser.</p></div><a href="https://auth.phooey.foo/sign-in">Open web app ↗</a></div>
 <div class="option"><div><h3>iPhone and iPad</h3><p>iOS and iPadOS 18 or later. A signed release is pending.</p></div><b>Developer preview</b></div>
 <div class="option"><div><h3>Chrome</h3><p>Unzip the folder. In Extensions, enable developer mode and choose Load unpacked.</p></div><a href="./downloads/phooey-chrome.zip" download>Download ZIP ↓</a></div>
 <div class="option"><div><h3>Firefox</h3><p>Firefox 140 or later. Developer testing only. Use Load Temporary Add-on in about:debugging. This package is unsigned.</p></div><a href="./downloads/phooey-firefox.zip" download>Unsigned ZIP ↓</a></div>
-<p class="note">Keep Phooey Auth open and unlocked in the same browser window. The extension follows your web vault and locks with it. Version 0.2.0 · <a href="./downloads/checksums.txt">Checksums</a> · <a href="./downloads/extension-source.zip">Source</a></p>
+<p class="note">Keep Phooey Auth open and unlocked in the same browser window. The extension follows your web vault and locks with it. Version 0.2.1 · <a href="./downloads/checksums.txt">Checksums</a> · <a href="./downloads/extension-source.zip">Source</a></p>
 <details><summary>How do I update the extension?</summary><p>Download the new ZIP, check its checksum and unzip it. For Chrome, replace the files in the same folder and choose Reload in Extensions. For Firefox, reload the temporary add-on from the updated folder. Temporary installations may disappear on restart. Allow access to the Phooey Auth site. Sign in and unlock in the web app. If you have multiple vaults open, choose one in the popup.</p></details>
 <details><summary>When can the extension fill a code?</summary><p>Open the extension on an HTTPS page you’ve approved by exact hostname. Choose Fill beside the matching account. Review the digits before submitting. If the page changes or the field is unclear, use Copy or refresh the popup. If the web app is closed or locked, use Open Phooey Auth to return to it.</p></details></section>
 </main><footer><span>phooey! auth</span><a href="./assets/DM-Sans-OFL.txt">DM Sans</a><a href="./assets/Nunito-OFL.txt">Nunito</a></footer></div></body></html>

@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://auth2.phooey.foo/v1"
+      "url": "https://auth.phooey.foo/v1"
     }
   ],
   "paths": {

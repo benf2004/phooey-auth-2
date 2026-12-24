@@ -1,7 +1,7 @@
 // Intercept the production origin in temporary browser profiles. Use the
 // actual web adapter and code generator with in-memory fictional accounts.
 import { build } from 'esbuild'
-export const appURL = 'https://auth2.phooey.foo/'
+export const appURL = 'https://auth.phooey.foo/'
 export async function fixture(entries, name = 'Work') {
   const result = await build({
     stdin: {

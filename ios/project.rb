@@ -45,7 +45,7 @@ shared=(Dir['Shared/*.swift']+Dir['Argon/src/**/*.c']).map{|s|p.new_file(s)}
   info['NSExtension']={'NSExtensionPointIdentifier'=>'com.apple.authentication-services-credential-provider-ui','NSExtensionPrincipalClass'=>'$(PRODUCT_MODULE_NAME).CredentialProvider','NSExtensionAttributes'=>{'ASCredentialProviderExtensionCapabilities'=>{'ProvidesOneTimeCodes'=>true,'ProvidesPasswords'=>false}}}
  end
  Xcodeproj::Plist.write_to_path(info,dir+'/Info.plist')
- Xcodeproj::Plist.write_to_path((t==app ? {'com.apple.developer.associated-domains'=>['applinks:auth2.phooey.foo','webcredentials:auth2.phooey.foo']} : {}).merge({'com.apple.security.application-groups'=>['group.foo.phooey.auth'],'keychain-access-groups'=>['$(AppIdentifierPrefix)foo.phooey.auth.shared'],'com.apple.developer.authentication-services.autofill-credential-provider'=>true}),dir+'/Auth.entitlements')
+ Xcodeproj::Plist.write_to_path((t==app ? {'com.apple.developer.associated-domains'=>['applinks:auth.phooey.foo','webcredentials:auth.phooey.foo']} : {}).merge({'com.apple.security.application-groups'=>['group.foo.phooey.auth'],'keychain-access-groups'=>['$(AppIdentifierPrefix)foo.phooey.auth.shared'],'com.apple.developer.authentication-services.autofill-credential-provider'=>true}),dir+'/Auth.entitlements')
 end
 ['App/Brand.xcassets','App/catalog.json','../core/THIRD-PARTY.txt','../src/password-policy.json','App/srp-bundle.js','App/PhooeyIcon.icon'].each do |asset|
  f=p.new_file(asset)

@@ -1,0 +1,44 @@
+{
+  "name": "phooey-auth",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node dev.mjs && npm run build && cd server && vite",
+    "test": "node --test tests/*.test.mjs",
+    "site": "cd site && vite",
+    "integration": "node dev.mjs && npm run build && node tests/integration.mjs",
+    "test:extensions": "npm run extensions && node --test tests/live-tab.test.mjs && node tests/extension.mjs && node tests/toolbar.mjs && node tests/firefox-toolbar.mjs",
+    "extensions": "node extension/build.mjs",
+    "extensions:local": "node extension/build.mjs --local",
+    "contract": "node api/generate.mjs",
+    "check": "node core/artifacts.mjs && node api/generate.mjs --check && tsc -p server && npm test",
+    "release": "npm run types && npm run check && npm run build && npm run extensions && cd server && vite build && cd ../site && vite build && cd ../mail && vite build && cd .. && node tests/delivery.mjs && npm run test:operations",
+    "test:operations": "node tests/quotas.mjs && node tests/retention.mjs && node tests/maintenance.mjs",
+    "types": "cd server && cf workers types && cd ../mail && cf workers types"
+  },
+  "dependencies": {
+    "@hpke/core": "1.10.1",
+    "@noble/hashes": "2.5.1",
+    "hash-wasm": "^4.13.0",
+    "jsqr": "1.4.0",
+    "libsodium-wrappers-sumo": "^0.9.0",
+    "lucide": "^1.96.0",
+    "otpauth": "^9.6.0",
+    "tssrp6a": "3.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/oxlint-config": "0.4.0",
+    "@cloudflare/vite-plugin": "2.2.3",
+    "@cloudflare/workers-types": "5.20261217.1",
+    "cf": "1.4.0",
+    "esbuild": "^0.28.2",
+    "playwright": "1.66.1",
+    "prettier": "3.10.3",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "wrangler": "^4.177.0",
+    "miniflare": "5.20261217.1"
+  }
+}

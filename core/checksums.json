@@ -1,0 +1,18 @@
+{
+  "Cargo.toml": "f0ce53db0073c3099d8fa59b4a033e42757b910b9f9166c3783248efc7bf808d",
+  "Cargo.lock": "6d5da256070a2dcea42901af88d922bd85837cfa1ed8c98be2c55ad4e6fc64eb",
+  "build.sh": "5b8d8b6b0f6ccf03e4723eb323dc45948f0d9abfff15a5e262432b54dcb19d86",
+  "artifacts.mjs": "a242601fe51e130e9c536d60568b8a216acfa36d1be6546f574c3e6aff5b8620",
+  "src/backup.rs": "05e44abddcec029ffdd2ff070d016fd891c43fe7c02faf23cb7c0127b8d7f287",
+  "src/bridge.rs": "1fa8f9589659d5cba7631d97bd8353dafc8c9d3ccf4f8040e53696a20291f4bf",
+  "src/lib.rs": "54e167ebae859cea1205158b0c7182e2e7b1562c38daa31b43c44aa4126df1b8",
+  "src/links.rs": "b2568b176b1705905abce7a3cf43a35fa68038fe7fad3f006321031056d31807",
+  "src/tests.rs": "4fab7c4f247b2f47c9d5e09ec9bd7deb1b3f7300a3cf29393f4008e02a6abfd5",
+  "wasm.js": "ba139c61bd1f8303b7f68633f49f831e372a1955109a23b0e900490353daeb57",
+  "THIRD-PARTY.txt": "0f4643d64a375a92c5331cde78399fc42d33d56595a0a1c6d57cae1e53898bda",
+  "include/PhooeyCore.h": "7ae3e6c238fa3428136e1ea3367b33df99815dccd3893b104972d38e7fcbbe95",
+  "include/module.modulemap": "8c4d34c5a85bdf261fa6e02780a9c641e5e31ddbdfab65506a9f679b15537fd6",
+  "lib/macosx/libphooey_core.a": "884d8089ddcebacfc68c3ee12e49f5aa1b52ae65f8fa3784c4d205ff336399fd",
+  "lib/iphoneos/libphooey_core.a": "6a78baa356371605a70116d3bf504f31c28d7553f561c4788a2d36cc198badbc",
+  "lib/iphonesimulator/libphooey_core.a": "93b90a462f2bdbcad999ea3885e40e023e69c9f24f7263ba109f3936bae59177"
+}

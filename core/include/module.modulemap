@@ -1,0 +1,5 @@
+module CPhooeyCore {
+  header "PhooeyCore.h"
+  link "phooey_core"
+  export *
+}

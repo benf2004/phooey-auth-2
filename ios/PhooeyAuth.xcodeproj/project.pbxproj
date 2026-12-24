@@ -1,0 +1,752 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0E184D140C5972B8D6355554 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 92FD3A945F57501713676C43 /* Foundation.framework */; };
+		123A10310689DF00E4D1DF6F /* PreviousCopy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 933CF884ACFDDB15BA6CFAE1 /* PreviousCopy.swift */; };
+		1267B4891D80AF6B3A5F4810 /* Brand.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2C1F5BB7674F4AB8B5474378 /* Brand.xcassets */; };
+		1B56CA7DB6A3EC84B9013CC6 /* Logos.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26D85288487CA2747A6D197D /* Logos.swift */; };
+		21CEF59ACC7A14D6D4DF9F18 /* Backup.swift in Sources */ = {isa = PBXBuildFile; fileRef = D075F949BF7783882339D157 /* Backup.swift */; };
+		25BDADE9A41591825731384A /* blake2b.c in Sources */ = {isa = PBXBuildFile; fileRef = E455D80D4886ACDF52CA70B5 /* blake2b.c */; };
+		2844892743EA6E82B6070629 /* Transfers.swift in Sources */ = {isa = PBXBuildFile; fileRef = B48158E6E35817EC79F10BDC /* Transfers.swift */; };
+		2B3CB9CDFC533BB7C796BEC9 /* AutoFillFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5423D24946AF093C834C48D /* AutoFillFlow.swift */; };
+		330E5272C485B54A1FA8C013 /* encoding.c in Sources */ = {isa = PBXBuildFile; fileRef = D43996675F60FF79DD8785E5 /* encoding.c */; };
+		37D672B97D4987DD2C21B6EF /* core.c in Sources */ = {isa = PBXBuildFile; fileRef = A0B095B0F873F5B6467AF0DE /* core.c */; };
+		3D827983034FDF175D7344D3 /* CloudViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19211C1475FD12E040A64FB0 /* CloudViews.swift */; };
+		3DE5CFC416492178CAEE35FA /* PrivacyCover.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D0D9249DBC149FAAE757B92 /* PrivacyCover.swift */; };
+		429DBC6EA694599C0BD129F5 /* CodeListTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D60FEB22FBFE7DCBE57AB0B5 /* CodeListTests.swift */; };
+		4524C8CF9F79A3C596A86BD3 /* encoding.c in Sources */ = {isa = PBXBuildFile; fileRef = D43996675F60FF79DD8785E5 /* encoding.c */; };
+		469CF31F299C2932C364D6C4 /* ref.c in Sources */ = {isa = PBXBuildFile; fileRef = 35D60C06751402A0460644C5 /* ref.c */; };
+		46A27986F970C9678A073564 /* srp-bundle.js in Resources */ = {isa = PBXBuildFile; fileRef = C7A577F917FEF6F65BCE58FB /* srp-bundle.js */; };
+		588F17FCDB8A60EF4CFEEFBB /* Phooey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93DB553F72FA37C23D9BF8B5 /* Phooey.swift */; };
+		AB231F8246CA437893660301 /* SuggestionPublisher.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB231F8246CA437893660302 /* SuggestionPublisher.swift */; };
+		67966F25DEEF189A5D62BD91 /* Clibsodium.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 38E89A878C81A22F936E3FF5 /* Clibsodium.xcframework */; };
+		68D226F238BA1C2A2E00A3DF /* CloudCrypto.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E61EDBE79B181AB5C0A7FCE /* CloudCrypto.swift */; };
+		6B2AA0366D4D7F2E922D4880 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 92FD3A945F57501713676C43 /* Foundation.framework */; };
+		6B871AA4001B742BA40489BE /* catalog.json in Resources */ = {isa = PBXBuildFile; fileRef = 868C2D9BAC4389B850D795C4 /* catalog.json */; };
+		32C4EAAC17D47E5258A347CD /* THIRD-PARTY.txt in Resources */ = {isa = PBXBuildFile; fileRef = B73AE957D248A63FA40FA0BD /* THIRD-PARTY.txt */; };
+		75521B7DB970043B3D4E6959 /* SetupQR.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6428BA65345735FD0E0EF0F1 /* SetupQR.swift */; };
+		77BBFD65E35AEC85BBFD9FD1 /* Links.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB25ABA504C6FB29B81BC660 /* Links.swift */; };
+		7BDA7ABDE57F395BE6235A66 /* argon2.c in Sources */ = {isa = PBXBuildFile; fileRef = 4ABD5936022EA1D43EECEE4F /* argon2.c */; };
+		7D1F6659074086297BBFAE90 /* Registry.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5E528993A99177363686EB8 /* Registry.swift */; };
+		82023243143EAB1B859CB1B0 /* API.generated.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DF9D6878D9378C93BE338C1 /* API.generated.swift */; };
+		8C46D5DD7BA8FCF1A2AC65FD /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 92FD3A945F57501713676C43 /* Foundation.framework */; };
+		9869FA245FCCE84467B8CAA0 /* ref.c in Sources */ = {isa = PBXBuildFile; fileRef = 35D60C06751402A0460644C5 /* ref.c */; };
+		9C729FB6D5B803377A80F4FC /* password-policy.json in Resources */ = {isa = PBXBuildFile; fileRef = 06D7BD64DFBF5FC83E3E1613 /* password-policy.json */; };
+		9E1704D595AC446D01B51E19 /* Editor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B2309824DB25E7A0E14E6A5 /* Editor.swift */; };
+		9F4855277611249E4DC622D2 /* thread.c in Sources */ = {isa = PBXBuildFile; fileRef = 5B7C060D45F810C4DF9CF9E7 /* thread.c */; };
+		A0F4E859895E0E890720AA73 /* Backup.swift in Sources */ = {isa = PBXBuildFile; fileRef = D075F949BF7783882339D157 /* Backup.swift */; };
+		A17D885EF4FF6ACA7E1990DD /* argon2.c in Sources */ = {isa = PBXBuildFile; fileRef = 4ABD5936022EA1D43EECEE4F /* argon2.c */; };
+		A1BBFBF2AF44EDAFE60755D6 /* CodeRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = F244F2DE1CC52AB1336E0E12 /* CodeRow.swift */; };
+		A5B811AA0B77C7A93891DB7E /* CredentialProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1C6F2FCDA9974BA181E0C2 /* CredentialProvider.swift */; };
+		AC1BF56F6A82EC1F71258EA4 /* Wire.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E3DC3385D69F7107BA44965 /* Wire.swift */; };
+		ADDC6C6E29730C8772A4455B /* ConflictExercise.swift in Sources */ = {isa = PBXBuildFile; fileRef = 959842804DF6D6258DA45897 /* ConflictExercise.swift */; };
+		B3D304A9962F8012C912FBF5 /* CloudClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BA17EC9AE160FA2864921D8 /* CloudClient.swift */; };
+		B86BCC136E1469DC2D1D66AC /* CloudCrypto.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E61EDBE79B181AB5C0A7FCE /* CloudCrypto.swift */; };
+		BAD4A60C5C9351A555A708F9 /* AutoFillFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5423D24946AF093C834C48D /* AutoFillFlow.swift */; };
+		BCBCA37DA91A83073FADA76E /* blake2b.c in Sources */ = {isa = PBXBuildFile; fileRef = E455D80D4886ACDF52CA70B5 /* blake2b.c */; };
+		C0FFADF5B0672D5FF0EB4E22 /* Vault.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07690F510F43C448C8F81326 /* Vault.swift */; };
+		C36EA28F08C63ACD49827C1A /* Registry.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5E528993A99177363686EB8 /* Registry.swift */; };
+		C7404C93B6577271510E8EEE /* Entry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3812217EDC45C92534B5FA25 /* Entry.swift */; };
+		CD4205C6A588FED31AC2B121 /* Entry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3812217EDC45C92534B5FA25 /* Entry.swift */; };
+		CED0A87709E183AAE6357082 /* Identity.swift in Sources */ = {isa = PBXBuildFile; fileRef = B838BE13E0A0B7B63F641304 /* Identity.swift */; };
+		CFE780822167F1626771E5F4 /* AutoFill.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 6E9113FBD36412B19F2F2861 /* AutoFill.appex */; };
+		D11E90AC217307AE4DC93770 /* Clibsodium.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 38E89A878C81A22F936E3FF5 /* Clibsodium.xcframework */; };
+		D2C186BB6CC2170C26E15F75 /* PhooeyIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 59EC74E53EB05137AD575186 /* PhooeyIcon.icon */; };
+		D4BC354B50456E347592CDD6 /* CloudCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 475F3EC13F0EDB9049E35A02 /* CloudCache.swift */; };
+		DA64840ACEECC6CB89872CBE /* core.c in Sources */ = {isa = PBXBuildFile; fileRef = A0B095B0F873F5B6467AF0DE /* core.c */; };
+		E21166F0C1A5F3EBF67FE215 /* AutoFillExercise.swift in Sources */ = {isa = PBXBuildFile; fileRef = 310DC61EB016FCC3A9437F38 /* AutoFillExercise.swift */; };
+		EB1CDECD8D724EE269E4D891 /* Links.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB25ABA504C6FB29B81BC660 /* Links.swift */; };
+		F1D3C42AD6FF293D2C014DB2 /* Identity.swift in Sources */ = {isa = PBXBuildFile; fileRef = B838BE13E0A0B7B63F641304 /* Identity.swift */; };
+		F88C67A9746CAC74C7906121 /* thread.c in Sources */ = {isa = PBXBuildFile; fileRef = 5B7C060D45F810C4DF9CF9E7 /* thread.c */; };
+		FD46B27961AA347392D91F20 /* Vault.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07690F510F43C448C8F81326 /* Vault.swift */; };
+		FED09C36308B8149024C8968 /* CloudCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 475F3EC13F0EDB9049E35A02 /* CloudCache.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		ACFB5DDED4561A86FC5C09F2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5585CAB58710C8ED55F9C7FF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4B333E00FB845C74CEBF5057;
+			remoteInfo = PhooeyAuth;
+		};
+		E499F5AFDC962418584FEFC9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5585CAB58710C8ED55F9C7FF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4F167AD33164E358C8ACB18C;
+			remoteInfo = AutoFill;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		3E831985A76006F511117F13 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				CFE780822167F1626771E5F4 /* AutoFill.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		06D7BD64DFBF5FC83E3E1613 /* password-policy.json */ = {isa = PBXFileReference; includeInIndex = 1; name = "password-policy.json"; path = "../src/password-policy.json"; sourceTree = "<group>"; };
+		07690F510F43C448C8F81326 /* Vault.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Vault.swift; path = Shared/Vault.swift; sourceTree = "<group>"; };
+		0E3DC3385D69F7107BA44965 /* Wire.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Wire.swift; path = App/Wire.swift; sourceTree = "<group>"; };
+		19211C1475FD12E040A64FB0 /* CloudViews.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CloudViews.swift; path = App/CloudViews.swift; sourceTree = "<group>"; };
+		1B2309824DB25E7A0E14E6A5 /* Editor.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Editor.swift; path = App/Editor.swift; sourceTree = "<group>"; };
+		26D85288487CA2747A6D197D /* Logos.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Logos.swift; path = App/Logos.swift; sourceTree = "<group>"; };
+		2BA17EC9AE160FA2864921D8 /* CloudClient.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CloudClient.swift; path = App/CloudClient.swift; sourceTree = "<group>"; };
+		2C1F5BB7674F4AB8B5474378 /* Brand.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; name = Brand.xcassets; path = App/Brand.xcassets; sourceTree = "<group>"; };
+		310DC61EB016FCC3A9437F38 /* AutoFillExercise.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AutoFillExercise.swift; path = App/AutoFillExercise.swift; sourceTree = "<group>"; };
+		35D60C06751402A0460644C5 /* ref.c */ = {isa = PBXFileReference; includeInIndex = 1; name = ref.c; path = Argon/src/ref.c; sourceTree = "<group>"; };
+		3812217EDC45C92534B5FA25 /* Entry.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Entry.swift; path = Shared/Entry.swift; sourceTree = "<group>"; };
+		38E89A878C81A22F936E3FF5 /* Clibsodium.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; name = Clibsodium.xcframework; path = Frameworks/Clibsodium.xcframework; sourceTree = "<group>"; };
+		475F3EC13F0EDB9049E35A02 /* CloudCache.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CloudCache.swift; path = Shared/CloudCache.swift; sourceTree = "<group>"; };
+		4ABD5936022EA1D43EECEE4F /* argon2.c */ = {isa = PBXFileReference; includeInIndex = 1; name = argon2.c; path = Argon/src/argon2.c; sourceTree = "<group>"; };
+		59EC74E53EB05137AD575186 /* PhooeyIcon.icon */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.iconcomposer.icon; name = PhooeyIcon.icon; path = App/PhooeyIcon.icon; sourceTree = "<group>"; };
+		5B7C060D45F810C4DF9CF9E7 /* thread.c */ = {isa = PBXFileReference; includeInIndex = 1; name = thread.c; path = Argon/src/thread.c; sourceTree = "<group>"; };
+		6428BA65345735FD0E0EF0F1 /* SetupQR.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SetupQR.swift; path = App/SetupQR.swift; sourceTree = "<group>"; };
+		6D99B21140280A4E2C7F6E43 /* PhooeyAuthUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PhooeyAuthUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		6E61EDBE79B181AB5C0A7FCE /* CloudCrypto.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CloudCrypto.swift; path = Shared/CloudCrypto.swift; sourceTree = "<group>"; };
+		6E9113FBD36412B19F2F2861 /* AutoFill.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = AutoFill.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		7D0D9249DBC149FAAE757B92 /* PrivacyCover.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PrivacyCover.swift; path = App/PrivacyCover.swift; sourceTree = "<group>"; };
+		7D1C6F2FCDA9974BA181E0C2 /* CredentialProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CredentialProvider.swift; path = Provider/CredentialProvider.swift; sourceTree = "<group>"; };
+		7DF9D6878D9378C93BE338C1 /* API.generated.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = API.generated.swift; path = App/API.generated.swift; sourceTree = "<group>"; };
+		868C2D9BAC4389B850D795C4 /* catalog.json */ = {isa = PBXFileReference; includeInIndex = 1; name = catalog.json; path = App/catalog.json; sourceTree = "<group>"; };
+		B73AE957D248A63FA40FA0BD /* THIRD-PARTY.txt */ = {isa = PBXFileReference; includeInIndex = 1; name = THIRD-PARTY.txt; path = ../core/THIRD-PARTY.txt; sourceTree = "<group>"; };
+		92FD3A945F57501713676C43 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		933CF884ACFDDB15BA6CFAE1 /* PreviousCopy.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PreviousCopy.swift; path = App/PreviousCopy.swift; sourceTree = "<group>"; };
+		93DB553F72FA37C23D9BF8B5 /* Phooey.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Phooey.swift; path = App/Phooey.swift; sourceTree = "<group>"; };
+		AB231F8246CA437893660302 /* SuggestionPublisher.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SuggestionPublisher.swift; path = App/SuggestionPublisher.swift; sourceTree = "<group>"; };
+		959842804DF6D6258DA45897 /* ConflictExercise.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConflictExercise.swift; path = App/ConflictExercise.swift; sourceTree = "<group>"; };
+		A0B095B0F873F5B6467AF0DE /* core.c */ = {isa = PBXFileReference; includeInIndex = 1; name = core.c; path = Argon/src/core.c; sourceTree = "<group>"; };
+		B48158E6E35817EC79F10BDC /* Transfers.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Transfers.swift; path = App/Transfers.swift; sourceTree = "<group>"; };
+		B5E528993A99177363686EB8 /* Registry.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Registry.swift; path = Shared/Registry.swift; sourceTree = "<group>"; };
+		B838BE13E0A0B7B63F641304 /* Identity.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Identity.swift; path = Shared/Identity.swift; sourceTree = "<group>"; };
+		C7A577F917FEF6F65BCE58FB /* srp-bundle.js */ = {isa = PBXFileReference; includeInIndex = 1; name = "srp-bundle.js"; path = "App/srp-bundle.js"; sourceTree = "<group>"; };
+		D075F949BF7783882339D157 /* Backup.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Backup.swift; path = Shared/Backup.swift; sourceTree = "<group>"; };
+		D43996675F60FF79DD8785E5 /* encoding.c */ = {isa = PBXFileReference; includeInIndex = 1; name = encoding.c; path = Argon/src/encoding.c; sourceTree = "<group>"; };
+		D5423D24946AF093C834C48D /* AutoFillFlow.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AutoFillFlow.swift; path = Shared/AutoFillFlow.swift; sourceTree = "<group>"; };
+		D60FEB22FBFE7DCBE57AB0B5 /* CodeListTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CodeListTests.swift; path = UITests/CodeListTests.swift; sourceTree = "<group>"; };
+		E455D80D4886ACDF52CA70B5 /* blake2b.c */ = {isa = PBXFileReference; includeInIndex = 1; name = blake2b.c; path = Argon/src/blake2/blake2b.c; sourceTree = "<group>"; };
+		F0F559C36342CDCA85C90980 /* PhooeyAuth.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PhooeyAuth.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F244F2DE1CC52AB1336E0E12 /* CodeRow.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CodeRow.swift; path = App/CodeRow.swift; sourceTree = "<group>"; };
+		FB25ABA504C6FB29B81BC660 /* Links.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Links.swift; path = Shared/Links.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		446A2D45264AF6EA2C4B319A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8C46D5DD7BA8FCF1A2AC65FD /* Foundation.framework in Frameworks */,
+				67966F25DEEF189A5D62BD91 /* Clibsodium.xcframework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		497CAEFCCCFFC4D0D1B25EAD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0E184D140C5972B8D6355554 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4989D7E33164275F0FA30D6B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6B2AA0366D4D7F2E922D4880 /* Foundation.framework in Frameworks */,
+				D11E90AC217307AE4DC93770 /* Clibsodium.xcframework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2678D71D9CB7A07D18C252D8 = {
+			isa = PBXGroup;
+			children = (
+				7CF0596975D3BC5D57E91F9F /* Products */,
+				C10BA52AC8475B007B5DA367 /* Frameworks */,
+				38E89A878C81A22F936E3FF5 /* Clibsodium.xcframework */,
+				D075F949BF7783882339D157 /* Backup.swift */,
+				475F3EC13F0EDB9049E35A02 /* CloudCache.swift */,
+				6E61EDBE79B181AB5C0A7FCE /* CloudCrypto.swift */,
+				3812217EDC45C92534B5FA25 /* Entry.swift */,
+				B838BE13E0A0B7B63F641304 /* Identity.swift */,
+				FB25ABA504C6FB29B81BC660 /* Links.swift */,
+				B5E528993A99177363686EB8 /* Registry.swift */,
+				07690F510F43C448C8F81326 /* Vault.swift */,
+				4ABD5936022EA1D43EECEE4F /* argon2.c */,
+				E455D80D4886ACDF52CA70B5 /* blake2b.c */,
+				A0B095B0F873F5B6467AF0DE /* core.c */,
+				D43996675F60FF79DD8785E5 /* encoding.c */,
+				35D60C06751402A0460644C5 /* ref.c */,
+				5B7C060D45F810C4DF9CF9E7 /* thread.c */,
+				2BA17EC9AE160FA2864921D8 /* CloudClient.swift */,
+				19211C1475FD12E040A64FB0 /* CloudViews.swift */,
+				F244F2DE1CC52AB1336E0E12 /* CodeRow.swift */,
+				1B2309824DB25E7A0E14E6A5 /* Editor.swift */,
+				26D85288487CA2747A6D197D /* Logos.swift */,
+				93DB553F72FA37C23D9BF8B5 /* Phooey.swift */,
+				AB231F8246CA437893660302 /* SuggestionPublisher.swift */,
+				7D0D9249DBC149FAAE757B92 /* PrivacyCover.swift */,
+				B48158E6E35817EC79F10BDC /* Transfers.swift */,
+				7D1C6F2FCDA9974BA181E0C2 /* CredentialProvider.swift */,
+				2C1F5BB7674F4AB8B5474378 /* Brand.xcassets */,
+				868C2D9BAC4389B850D795C4 /* catalog.json */,
+				B73AE957D248A63FA40FA0BD /* THIRD-PARTY.txt */,
+				C7A577F917FEF6F65BCE58FB /* srp-bundle.js */,
+				59EC74E53EB05137AD575186 /* PhooeyIcon.icon */,
+				D60FEB22FBFE7DCBE57AB0B5 /* CodeListTests.swift */,
+				D5423D24946AF093C834C48D /* AutoFillFlow.swift */,
+				310DC61EB016FCC3A9437F38 /* AutoFillExercise.swift */,
+				6428BA65345735FD0E0EF0F1 /* SetupQR.swift */,
+				933CF884ACFDDB15BA6CFAE1 /* PreviousCopy.swift */,
+				959842804DF6D6258DA45897 /* ConflictExercise.swift */,
+				06D7BD64DFBF5FC83E3E1613 /* password-policy.json */,
+				0E3DC3385D69F7107BA44965 /* Wire.swift */,
+				7DF9D6878D9378C93BE338C1 /* API.generated.swift */,
+			);
+			sourceTree = "<group>";
+		};
+		7CF0596975D3BC5D57E91F9F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F0F559C36342CDCA85C90980 /* PhooeyAuth.app */,
+				6E9113FBD36412B19F2F2861 /* AutoFill.appex */,
+				6D99B21140280A4E2C7F6E43 /* PhooeyAuthUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C10BA52AC8475B007B5DA367 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				CB98316C3999922DC512BE50 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		CB98316C3999922DC512BE50 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				92FD3A945F57501713676C43 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		4B333E00FB845C74CEBF5057 /* PhooeyAuth */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A3CC05C04E0FCAC61265DDFB /* Build configuration list for PBXNativeTarget "PhooeyAuth" */;
+			buildPhases = (
+				B3C79676BCC5AB38ED69CE1C /* Sources */,
+				4989D7E33164275F0FA30D6B /* Frameworks */,
+				F24AA108D05FE939CDEEAD89 /* Resources */,
+				3E831985A76006F511117F13 /* Embed App Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				291C235879D8662004EA5D3C /* PBXTargetDependency */,
+			);
+			name = PhooeyAuth;
+			productName = PhooeyAuth;
+			productReference = F0F559C36342CDCA85C90980 /* PhooeyAuth.app */;
+			productType = "com.apple.product-type.application";
+		};
+		4F167AD33164E358C8ACB18C /* AutoFill */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 75256F448D832E2000E480C2 /* Build configuration list for PBXNativeTarget "AutoFill" */;
+			buildPhases = (
+				FA437875014C0BDA818E2AB7 /* Sources */,
+				446A2D45264AF6EA2C4B319A /* Frameworks */,
+				C8E1C7AD2E9B2AEB79874723 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AutoFill;
+			productName = AutoFill;
+			productReference = 6E9113FBD36412B19F2F2861 /* AutoFill.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		5306CCA101B9FEF881F75AEB /* PhooeyAuthUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2EB61AE2CE24A8F1DD88B730 /* Build configuration list for PBXNativeTarget "PhooeyAuthUITests" */;
+			buildPhases = (
+				1DE7447E1D4AA9D5D7493ED5 /* Sources */,
+				497CAEFCCCFFC4D0D1B25EAD /* Frameworks */,
+				58EAF56CA6441E5DEE4AAAD8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E069F891D234DE4A9313155E /* PBXTargetDependency */,
+			);
+			name = PhooeyAuthUITests;
+			productName = PhooeyAuthUITests;
+			productReference = 6D99B21140280A4E2C7F6E43 /* PhooeyAuthUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5585CAB58710C8ED55F9C7FF /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 755419A592027E4736A7978E /* Build configuration list for PBXProject "PhooeyAuth" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 2678D71D9CB7A07D18C252D8;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 100;
+			productRefGroup = 7CF0596975D3BC5D57E91F9F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				4B333E00FB845C74CEBF5057 /* PhooeyAuth */,
+				4F167AD33164E358C8ACB18C /* AutoFill */,
+				5306CCA101B9FEF881F75AEB /* PhooeyAuthUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		58EAF56CA6441E5DEE4AAAD8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C8E1C7AD2E9B2AEB79874723 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F24AA108D05FE939CDEEAD89 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1267B4891D80AF6B3A5F4810 /* Brand.xcassets in Resources */,
+				6B871AA4001B742BA40489BE /* catalog.json in Resources */,
+				32C4EAAC17D47E5258A347CD /* THIRD-PARTY.txt in Resources */,
+				46A27986F970C9678A073564 /* srp-bundle.js in Resources */,
+				D2C186BB6CC2170C26E15F75 /* PhooeyIcon.icon in Resources */,
+				9C729FB6D5B803377A80F4FC /* password-policy.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1DE7447E1D4AA9D5D7493ED5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				429DBC6EA694599C0BD129F5 /* CodeListTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B3C79676BCC5AB38ED69CE1C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A0F4E859895E0E890720AA73 /* Backup.swift in Sources */,
+				D4BC354B50456E347592CDD6 /* CloudCache.swift in Sources */,
+				B86BCC136E1469DC2D1D66AC /* CloudCrypto.swift in Sources */,
+				C7404C93B6577271510E8EEE /* Entry.swift in Sources */,
+				CED0A87709E183AAE6357082 /* Identity.swift in Sources */,
+				EB1CDECD8D724EE269E4D891 /* Links.swift in Sources */,
+				7D1F6659074086297BBFAE90 /* Registry.swift in Sources */,
+				FD46B27961AA347392D91F20 /* Vault.swift in Sources */,
+				7BDA7ABDE57F395BE6235A66 /* argon2.c in Sources */,
+				BCBCA37DA91A83073FADA76E /* blake2b.c in Sources */,
+				37D672B97D4987DD2C21B6EF /* core.c in Sources */,
+				4524C8CF9F79A3C596A86BD3 /* encoding.c in Sources */,
+				9869FA245FCCE84467B8CAA0 /* ref.c in Sources */,
+				9F4855277611249E4DC622D2 /* thread.c in Sources */,
+				B3D304A9962F8012C912FBF5 /* CloudClient.swift in Sources */,
+				3D827983034FDF175D7344D3 /* CloudViews.swift in Sources */,
+				A1BBFBF2AF44EDAFE60755D6 /* CodeRow.swift in Sources */,
+				9E1704D595AC446D01B51E19 /* Editor.swift in Sources */,
+				1B56CA7DB6A3EC84B9013CC6 /* Logos.swift in Sources */,
+				588F17FCDB8A60EF4CFEEFBB /* Phooey.swift in Sources */,
+				AB231F8246CA437893660301 /* SuggestionPublisher.swift in Sources */,
+				3DE5CFC416492178CAEE35FA /* PrivacyCover.swift in Sources */,
+				2844892743EA6E82B6070629 /* Transfers.swift in Sources */,
+				BAD4A60C5C9351A555A708F9 /* AutoFillFlow.swift in Sources */,
+				E21166F0C1A5F3EBF67FE215 /* AutoFillExercise.swift in Sources */,
+				75521B7DB970043B3D4E6959 /* SetupQR.swift in Sources */,
+				123A10310689DF00E4D1DF6F /* PreviousCopy.swift in Sources */,
+				ADDC6C6E29730C8772A4455B /* ConflictExercise.swift in Sources */,
+				AC1BF56F6A82EC1F71258EA4 /* Wire.swift in Sources */,
+				82023243143EAB1B859CB1B0 /* API.generated.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FA437875014C0BDA818E2AB7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				21CEF59ACC7A14D6D4DF9F18 /* Backup.swift in Sources */,
+				FED09C36308B8149024C8968 /* CloudCache.swift in Sources */,
+				68D226F238BA1C2A2E00A3DF /* CloudCrypto.swift in Sources */,
+				CD4205C6A588FED31AC2B121 /* Entry.swift in Sources */,
+				F1D3C42AD6FF293D2C014DB2 /* Identity.swift in Sources */,
+				77BBFD65E35AEC85BBFD9FD1 /* Links.swift in Sources */,
+				C36EA28F08C63ACD49827C1A /* Registry.swift in Sources */,
+				C0FFADF5B0672D5FF0EB4E22 /* Vault.swift in Sources */,
+				A17D885EF4FF6ACA7E1990DD /* argon2.c in Sources */,
+				25BDADE9A41591825731384A /* blake2b.c in Sources */,
+				DA64840ACEECC6CB89872CBE /* core.c in Sources */,
+				330E5272C485B54A1FA8C013 /* encoding.c in Sources */,
+				469CF31F299C2932C364D6C4 /* ref.c in Sources */,
+				F88C67A9746CAC74C7906121 /* thread.c in Sources */,
+				A5B811AA0B77C7A93891DB7E /* CredentialProvider.swift in Sources */,
+				2B3CB9CDFC533BB7C796BEC9 /* AutoFillFlow.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		291C235879D8662004EA5D3C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = AutoFill;
+			target = 4F167AD33164E358C8ACB18C /* AutoFill */;
+			targetProxy = E499F5AFDC962418584FEFC9 /* PBXContainerItemProxy */;
+		};
+		E069F891D234DE4A9313155E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = PhooeyAuth;
+			target = 4B333E00FB845C74CEBF5057 /* PhooeyAuth */;
+			targetProxy = ACFB5DDED4561A86FC5C09F2 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0451133050313BA434431C6D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				PRODUCT_BUNDLE_IDENTIFIER = foo.phooey.auth.uitests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = PhooeyAuth;
+			};
+			name = Debug;
+		};
+		10F309EB72A4DD6448F3F4F9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Provider/Auth.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Argon/include",
+				);
+				INFOPLIST_FILE = Provider/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = foo.phooey.auth.autofill;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_INCLUDE_PATHS = ("$(SRCROOT)/Argon/include", "$(SRCROOT)/../core/include");
+				LIBRARY_SEARCH_PATHS = ("$(inherited)", "$(SRCROOT)/../core/lib/$(PLATFORM_NAME)");
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		329A529B2A7502A5E2CB3F06 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				PRODUCT_BUNDLE_IDENTIFIER = foo.phooey.auth.uitests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = PhooeyAuth;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		3A8A01948D16FE3DA3FA73E4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Provider/Auth.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Argon/include",
+				);
+				INFOPLIST_FILE = Provider/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = foo.phooey.auth.autofill;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_INCLUDE_PATHS = ("$(SRCROOT)/Argon/include", "$(SRCROOT)/../core/include");
+				LIBRARY_SEARCH_PATHS = ("$(inherited)", "$(SRCROOT)/../core/lib/$(PLATFORM_NAME)");
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C2FB43E4DED83A5059411ADD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = PhooeyIcon;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = App/Auth.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Argon/include",
+				);
+				INFOPLIST_FILE = App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = foo.phooey.auth;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_INCLUDE_PATHS = ("$(SRCROOT)/Argon/include", "$(SRCROOT)/../core/include");
+				LIBRARY_SEARCH_PATHS = ("$(inherited)", "$(SRCROOT)/../core/lib/$(PLATFORM_NAME)");
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		DAA86DAF7E0427DF0AB480EA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		E144857694B9F329544AFC69 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = PhooeyIcon;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = App/Auth.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Argon/include",
+				);
+				INFOPLIST_FILE = App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = foo.phooey.auth;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_INCLUDE_PATHS = ("$(SRCROOT)/Argon/include", "$(SRCROOT)/../core/include");
+				LIBRARY_SEARCH_PATHS = ("$(inherited)", "$(SRCROOT)/../core/lib/$(PLATFORM_NAME)");
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		FF2D14BD09DFA3E41E82EB50 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2EB61AE2CE24A8F1DD88B730 /* Build configuration list for PBXNativeTarget "PhooeyAuthUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				329A529B2A7502A5E2CB3F06 /* Release */,
+				0451133050313BA434431C6D /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		75256F448D832E2000E480C2 /* Build configuration list for PBXNativeTarget "AutoFill" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				10F309EB72A4DD6448F3F4F9 /* Release */,
+				3A8A01948D16FE3DA3FA73E4 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		755419A592027E4736A7978E /* Build configuration list for PBXProject "PhooeyAuth" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DAA86DAF7E0427DF0AB480EA /* Debug */,
+				FF2D14BD09DFA3E41E82EB50 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A3CC05C04E0FCAC61265DDFB /* Build configuration list for PBXNativeTarget "PhooeyAuth" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C2FB43E4DED83A5059411ADD /* Release */,
+				E144857694B9F329544AFC69 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 5585CAB58710C8ED55F9C7FF /* Project object */;
+}

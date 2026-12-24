@@ -1,0 +1,14 @@
+{
+  "domains": "1password.com adobe.com airtable.com amazon.com apple.com atlassian.com binance.com bitwarden.com cloudflare.com coinbase.com discord.com docker.com dropbox.com facebook.com fastmail.com figma.com gitbook.com github.com gitlab.com google.com instagram.com linear.app linkedin.com microsoft.com microsoft365.com namecheap.com netlify.com notion.so okta.com paypal.com proton.me protonmail.com reddit.com salesforce.com shopify.com slack.com spotify.com steampowered.com stripe.com tailscale.com twitch.tv x.com vercel.com yahoo.com zoom.us",
+  "aliases": {
+    "gmail": "google",
+    "googleworkspace": "google",
+    "aws": "amazon",
+    "amazonwebservices": "amazon",
+    "office365": "microsoft365",
+    "steam": "steampowered",
+    "twitter": "x",
+    "twitter/x": "x"
+  },
+  "clientId": "1idslRZwfygpMWkQsq7"
+}

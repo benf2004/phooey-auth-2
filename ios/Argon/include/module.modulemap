@@ -1,0 +1,4 @@
+module AuthArgon {
+  header "argon2.h"
+  export *
+}

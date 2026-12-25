@@ -27,6 +27,16 @@ import Foundation
     precondition(full.count == 3000 && Set(full.map(\.id)).count == full.count)
     for (expected, actual) in zip(samples.valid, full) { precondition(expected.matches(actual)) }
     let good = exported[0]
+    let template = try String(contentsOfFile: "src/otp-template.txt", encoding: .utf8)
+      .trimmingCharacters(in: .whitespacesAndNewlines)
+    let examples = samples.valid.prefix(16)
+    let source = [template] + examples.map(\.text)
+    let marked = source.map { $0 + "\\  " }.joined(separator: "\r\n")
+    let imported = try Entry.batch(Data(marked.utf8))
+    precondition(imported.count == source.count && imported[0].issuer == "Example Service")
+    for (expected, actual) in zip(examples, imported.dropFirst()) {
+      precondition(expected.matches(actual) && !actual.favorite)
+    }
     let present = try Entry.parse(good)
     let other = exported[1]
     let batch = Data(("\u{feff}" + good + "\r\n" + other + "\r" + other).utf8)

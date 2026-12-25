@@ -47,7 +47,7 @@ shared=(Dir['Shared/*.swift']+Dir['Argon/src/**/*.c']).map{|s|p.new_file(s)}
  Xcodeproj::Plist.write_to_path(info,dir+'/Info.plist')
  Xcodeproj::Plist.write_to_path((t==app ? {'com.apple.developer.associated-domains'=>['applinks:auth.phooey.foo','webcredentials:auth.phooey.foo']} : {}).merge({'com.apple.security.application-groups'=>['group.foo.phooey.auth'],'keychain-access-groups'=>['$(AppIdentifierPrefix)foo.phooey.auth.shared'],'com.apple.developer.authentication-services.autofill-credential-provider'=>true}),dir+'/Auth.entitlements')
 end
-['App/Brand.xcassets','App/catalog.json','../core/THIRD-PARTY.txt','../src/password-policy.json','App/srp-bundle.js','App/PhooeyIcon.icon'].each do |asset|
+['App/Brand.xcassets','App/catalog.json','../core/THIRD-PARTY.txt','../src/password-policy.json','../src/otp-template.txt','App/srp-bundle.js','App/PhooeyIcon.icon'].each do |asset|
  f=p.new_file(asset)
  f.last_known_file_type='folder.iconcomposer.icon' if asset.end_with?('.icon')
  app.resources_build_phase.add_file_reference(f)

@@ -53,11 +53,17 @@ extension VaultModel {
   }
 }
 struct Transfers: View {
+  private enum ExportKind: String {
+    case backup = "phooey-encrypted"
+    case links = "phooey-setup-keys"
+    case template = "otp-template"
+  }
+
   @ObservedObject var model: VaultModel
   @Environment(\.dismiss) var dismiss
   @State private var picker = false
   @State private var export = false
-  @State private var plain = false
+  @State private var exportKind = ExportKind.backup
   @State private var confirm = false
   @State private var file: VaultDocument?
   @State private var password = ""
@@ -81,7 +87,7 @@ struct Transfers: View {
   @FocusState private var editingLinks: Bool
   @State private var exportForm = false
   var exportName: String {
-    let name = plain ? "phooey-setup-keys" : "phooey-encrypted"
+    let name = exportKind.rawValue
     #if DEBUG && targetEnvironment(simulator)
       if model.demo, let run = ProcessInfo.processInfo.environment["PA_TRANSFER_RUN"],
         let id = UUID(uuidString: run)
@@ -143,6 +149,19 @@ struct Transfers: View {
             links = ""
             status = ""
           }
+        } else {
+          Button("Save OTP template", systemImage: "doc.badge.plus") {
+            guard let url = Bundle.main.url(forResource: ExportKind.template.rawValue, withExtension: "txt"),
+              let data = try? Data(contentsOf: url)
+            else {
+              status = "Couldn’t open the OTP template."
+              return
+            }
+            status = ""
+            file = VaultDocument(data)
+            exportKind = .template
+            export = true
+          }
         }
       }
     } header: {
@@ -151,7 +170,7 @@ struct Transfers: View {
       Text(
         model.active == nil
           ? "Choose a Phooey backup to restore a separate local profile. A recovery code restores access to the current cloud vault."
-          : "Encrypted backups open as separate profiles. Text files and pasted links add accounts here. Use one TOTP link per line."
+          : "Encrypted backups open as separate profiles. For .otp or .txt files, use one TOTP link per line. Review all accounts, including any marked as deleted.\n\nReplace the sample service, account and setup key in the template. Keep the completed file private."
       ).foregroundStyle(detail)
     }.listRowBackground(paper)
   }
@@ -317,7 +336,7 @@ struct Transfers: View {
               + exportScope)
         }
         .fileExporter(
-          isPresented: $export, document: file, contentTypes: [plain ? .plainText : .json],
+          isPresented: $export, document: file, contentTypes: [exportKind == .backup ? .json : .plainText],
           defaultFilename: exportName,
           onCompletion: { result in
             file = nil
@@ -359,7 +378,7 @@ struct Transfers: View {
       return
     }
     file = VaultDocument(Data(links.joined(separator: "\n").utf8))
-    plain = true
+    exportKind = .links
     export = true
   }
   private nonisolated static func read(_ url: URL) throws -> Data {
@@ -468,7 +487,7 @@ struct Transfers: View {
           return
         }
         file = VaultDocument(data)
-        plain = false
+        exportKind = .backup
         export = true
         exportForm = false
       } catch {

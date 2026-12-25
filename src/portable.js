@@ -18,9 +18,11 @@ export function parseLines(text) {
   if (encoder.encode(text).length > maxFile) throw Error('File too large.')
   const entries = []
   for (const [i, raw] of text.split(/\r\n?|\n/).entries()) {
-    if (!raw.trim()) continue
+    const line = raw.trim()
+    if (!line) continue
     try {
-      entries.push(link(raw.trim()))
+      // Some text exports mark the end of each setup link with a backslash.
+      entries.push(link(line.endsWith('\\') ? line.slice(0, -1).trimEnd() : line))
       if (entries.length > 3000) break
     } catch (error) {
       const reason = error.message

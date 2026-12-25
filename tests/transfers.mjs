@@ -160,6 +160,17 @@ try {
   await web.getByText('Added 2 accounts', { exact: true }).waitFor()
   assert.equal(await web.locator('.row').count(), 12)
   assert.equal(await web.locator('.row').filter({ hasText: 'Archive' }).count(), 2)
+  await open()
+  assert.match(await web.locator('dialog input[type=file]').getAttribute('accept'), /\.otp,/)
+  assert(await web.locator('dialog').evaluate((el) => el.scrollWidth === el.clientWidth))
+  const template = await collect('Download OTP template')
+  assert.equal(template, await readFile('src/otp-template.txt', 'utf8'))
+  await choose('export.otp', template.trim() + '\\\r\n' + extra + '&digits=7\\')
+  await web.getByText('alex@example.test', { exact: true }).waitFor()
+  assert.match(await web.innerText('dialog'), /1 already here/)
+  assert(!(await web.innerHTML('dialog')).includes('JBSWY3DPEHPK3PXP'))
+  await click('Add 1 account')
+  assert.equal(await web.locator('.row').count(), 13)
   console.log(
     'Import review, metadata, paste, file, wrong password, cancellation, UTF-8, oversized file, duplicate counts and narrow viewport passed.',
   )

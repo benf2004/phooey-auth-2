@@ -1,5 +1,6 @@
 import { withinLease } from './lease.js'
 import { parseLines, exportLinks, merge, domains, maxFile } from './portable.js'
+import otpTemplate from './otp-template.txt'
 import {
   Cloud,
   Sun,
@@ -1026,8 +1027,21 @@ function importFile() {
   const form = el('form', 'fields'),
     current = session
   form.innerHTML =
-    '<label>Backup, text file or QR image<input type="file" accept=".json,.txt,image/png,image/jpeg" name="file"></label><label>Or paste setup links or a Phooey backup<textarea autocapitalize="off" autocorrect="off" rows="4" spellcheck="false" name="links" autocomplete="off"></textarea></label><button class="primary">Review</button>'
-  content.append(form)
+    '<label>OTP file, backup or QR image<input type="file" accept=".otp,.otpauth,.txt,.json,text/plain,image/png,image/jpeg" name="file"></label><label>Or paste setup links or a Phooey backup<textarea autocapitalize="off" autocorrect="off" rows="4" spellcheck="false" name="links" autocomplete="off"></textarea></label><button class="primary">Review</button>'
+  content.append(
+    el(
+      'p',
+      'muted',
+      'From another authenticator, use a plain text file (.otp or .txt) with one TOTP link per line. Review all accounts, including any marked as deleted.',
+    ),
+    form,
+    button('link', 'Download OTP template', () => download(otpTemplate, 'otp-template.txt')),
+    el(
+      'p',
+      'muted',
+      'Replace the sample service, account and setup key. Keep the completed file private.',
+    ),
+  )
   form.onsubmit = async (ev) => {
     ev.preventDefault()
     const submit = form.querySelector('.primary')

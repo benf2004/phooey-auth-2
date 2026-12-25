@@ -18,8 +18,13 @@ extension Entry {
     for (i, line) in text.split(omittingEmptySubsequences: false, whereSeparator: { $0.isNewline })
       .enumerated()
     {
-      let value = line.trimmingCharacters(in: .whitespaces)
+      var value = line.trimmingCharacters(in: .whitespaces)
       if value.isEmpty { continue }
+      // Some text exports mark the end of each setup link with a backslash.
+      if value.hasSuffix("\\") {
+        value.removeLast()
+        value = value.trimmingCharacters(in: .whitespaces)
+      }
       do {
         entries.append(try parse(value))
       } catch {

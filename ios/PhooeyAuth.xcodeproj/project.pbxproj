@@ -38,6 +38,7 @@
 		8C46D5DD7BA8FCF1A2AC65FD /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 92FD3A945F57501713676C43 /* Foundation.framework */; };
 		9869FA245FCCE84467B8CAA0 /* ref.c in Sources */ = {isa = PBXBuildFile; fileRef = 35D60C06751402A0460644C5 /* ref.c */; };
 		9C729FB6D5B803377A80F4FC /* password-policy.json in Resources */ = {isa = PBXBuildFile; fileRef = 06D7BD64DFBF5FC83E3E1613 /* password-policy.json */; };
+		9CE441AFE03E4613AAE7351F /* otp-template.txt in Resources */ = {isa = PBXBuildFile; fileRef = 07828E2C6D2D4EF6AAF7594D /* otp-template.txt */; };
 		9E1704D595AC446D01B51E19 /* Editor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B2309824DB25E7A0E14E6A5 /* Editor.swift */; };
 		9F4855277611249E4DC622D2 /* thread.c in Sources */ = {isa = PBXBuildFile; fileRef = 5B7C060D45F810C4DF9CF9E7 /* thread.c */; };
 		A0F4E859895E0E890720AA73 /* Backup.swift in Sources */ = {isa = PBXBuildFile; fileRef = D075F949BF7783882339D157 /* Backup.swift */; };
@@ -101,6 +102,7 @@
 
 /* Begin PBXFileReference section */
 		06D7BD64DFBF5FC83E3E1613 /* password-policy.json */ = {isa = PBXFileReference; includeInIndex = 1; name = "password-policy.json"; path = "../src/password-policy.json"; sourceTree = "<group>"; };
+		07828E2C6D2D4EF6AAF7594D /* otp-template.txt */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; name = "otp-template.txt"; path = "../src/otp-template.txt"; sourceTree = "<group>"; };
 		07690F510F43C448C8F81326 /* Vault.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Vault.swift; path = Shared/Vault.swift; sourceTree = "<group>"; };
 		0E3DC3385D69F7107BA44965 /* Wire.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Wire.swift; path = App/Wire.swift; sourceTree = "<group>"; };
 		19211C1475FD12E040A64FB0 /* CloudViews.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CloudViews.swift; path = App/CloudViews.swift; sourceTree = "<group>"; };
@@ -217,6 +219,7 @@
 				933CF884ACFDDB15BA6CFAE1 /* PreviousCopy.swift */,
 				959842804DF6D6258DA45897 /* ConflictExercise.swift */,
 				06D7BD64DFBF5FC83E3E1613 /* password-policy.json */,
+				07828E2C6D2D4EF6AAF7594D /* otp-template.txt */,
 				0E3DC3385D69F7107BA44965 /* Wire.swift */,
 				7DF9D6878D9378C93BE338C1 /* API.generated.swift */,
 			);
@@ -361,6 +364,7 @@
 				46A27986F970C9678A073564 /* srp-bundle.js in Resources */,
 				D2C186BB6CC2170C26E15F75 /* PhooeyIcon.icon in Resources */,
 				9C729FB6D5B803377A80F4FC /* password-policy.json in Resources */,
+				9CE441AFE03E4613AAE7351F /* otp-template.txt in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

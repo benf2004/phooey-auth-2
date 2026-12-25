@@ -1,0 +1,1 @@
+otpauth://totp/Example%20Service:alex@example.test?secret=JBSWY3DPEHPK3PXP&algorithm=SHA1&digits=6&period=30

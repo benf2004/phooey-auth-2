@@ -1,14 +1,19 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { exportLinks, parseLines, merge } from '../src/portable.js'
 
 const seed = 'JBSWY3DPEHPK3PXP'
 const begin = 'otpauth://totp/'
 const link = begin + 'Demo?secret=' + seed
+const withMetadata =
+  'otpauth://TOTP/Example%20Team:  alex+test@example.test?issuer=Example%20Team&secret=' +
+  seed.toLowerCase() +
+  '&codeDisplay=%7B%22trashed%22%3Atrue%2C%22pinned%22%3Atrue%7D'
 const valid = [
   [link, 'Demo', ''],
   [link + '&issuer=Example', 'Example', 'Demo'],
+  [withMetadata, 'Example Team', 'alex+test@example.test'],
   [
     begin + 'team%2B1%40example.test?period=&issuer=Work+Team&secret=' + seed,
     'Work Team',
@@ -44,6 +49,7 @@ const invalid = [
   link.replace(seed, 'BAD'),
   link + '0',
   link + 'AAA',
+  link + seed + 'AAA',
   link + 'AA===',
   link + 'AA=======',
   link + '%2B',
@@ -69,6 +75,24 @@ const invalid = [
     'issuer=%ff',
   ].map((tail) => link + '&' + tail),
 ]
+test('OTP template and backslash-terminated authenticator exports', () => {
+  const template = readFileSync(new URL('../src/otp-template.txt', import.meta.url), 'utf8').trim()
+  const source = [template, withMetadata, link + '&digits=7', link + '&period=45', link]
+  for (const newline of ['\n', '\r', '\r\n']) {
+    const text = '\ufeff' + source.map((line) => line + '\\  ').join(newline)
+    const rows = parseLines(text)
+    assert.equal(rows.length, 5)
+    assert.equal(rows[0].issuer, 'Example Service')
+    assert.equal(rows[0].account, 'alex@example.test')
+    assert.equal(rows[1].favorite, false)
+    assert.equal(rows[1].account, 'alex+test@example.test')
+    assert.equal(rows[2].digits, 7)
+    assert.equal(rows[3].period, 45)
+    assert.equal(rows[4].seed, seed)
+    assert.equal(exportLinks(rows), exportLinks(parseLines(source.join(newline))))
+    assert.throws(() => parseLines(text + newline + link + 'AAA\\'), /Line 6 .*Base32/)
+  }
+})
 test('setup link labels, settings, Base32 canonicalization and reimport', () => {
   const rows = valid.map(
     ([text, issuer, account, key = seed, digits = 6, period = 30, algorithm = 'SHA1']) => {

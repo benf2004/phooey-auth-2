@@ -1,31 +1,457 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>phooey! auth · Your sign-in codes</title><link rel="icon" href="./assets/icon128.png"><link rel="stylesheet" href="./site.css"><script src="./site.js" defer></script></head>
-<body><div class="wrap">
-<header><a class="brand" href="./"><img src="./assets/phooey.svg" alt="phooey!"><img src="./assets/phooey-dark.svg" alt="phooey!">auth</a>
-<nav><a href="#guide">How it works</a><a href="#downloads">Downloads</a><a href="https://auth.phooey.foo/sign-in" class="pill">Open Phooey <span aria-hidden="true">↗</span></a>
-<button id="theme" aria-label="Switch to Midnight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 13a9 9 0 1 1-10-10 7.6 7.6 0 0 0 10 10Z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button></nav></header>
-<main>
-<section class="hero"><div class="intro">
-<img class="symbol" src="./assets/icon128.png" alt="" width="70" height="70">
-<h1>Your sign-in codes,<br><em>one tap away.</em></h1>
-<p>Scan a setup code, find the right account and tap anywhere on the row to copy. On iPhone and iPad, AutoFill can enter the code for you.</p>
-<div class="actions"><a class="primary" href="https://auth.phooey.foo/sign-up">Get started</a><a class="secondary" href="https://auth.phooey.foo/sign-in">Sign in</a></div>
-<small>Development preview · Use sample accounts only</small>
-</div>
-<figure><div class="device"><img src="./assets/iPhone-Spacious.png" alt="Spacious code list in Mist, with fictional accounts" width="1206" height="2622"><img src="./assets/iPhone-Compact.png" alt="Compact list in Midnight, with the same fictional accounts" width="1206" height="2622"></div></figure></section>
-<section class="guide" id="guide"><h2>Where do the codes live?</h2>
-<div class="split"><article><h3>On your device</h3><p>Choose <b>Use on this device</b> on iPhone or iPad. No email required. In a service’s two-factor settings, choose an authenticator app. Scan the QR code or enter its setup key in Phooey.</p></article>
-<article><h3>Across your devices</h3><p>Create an account with your email and a password of at least 15 characters. Your device encrypts your codes’ setup keys before syncing. Use separate profiles for work and personal accounts.</p></article></div>
-<details><summary>How do I fill a code?</summary><p>Search for a service, check the account name and tap the row. Paste the digits before the countdown ends. To use iOS AutoFill, enable Phooey Auth in Settings, then approve the exact hostname in the account editor. Verify before each fill.</p></details>
-<details><summary>What if I forget my password?</summary><p>In account security, save and activate a recovery code. Keep it somewhere private outside the vault. Use it once to set a new password. Email alone can’t open a vault.</p></details>
-<details><summary>How do I move or back up my codes?</summary><p>Choose Import and export, then save an encrypted backup of each profile. A backup captures that moment. Later changes need a new export. A local vault can be lost if you remove the app without a backup.</p></details>
-<details><summary>What information leaves my device?</summary><p>For sync, the service receives your email, session details, encrypted contents and request metadata. The app requests the same set of public service logos from Brandfetch for everyone. It can see your network address and the app origin. Account names and setup keys stay on your device. You control which labels and domains are shared with iOS for suggestions.</p></details></section>
-<section id="downloads"><h2>Choose your device</h2>
-<div class="option"><div><h3>Web</h3><p>Sign in to a synced profile in your browser.</p></div><a href="https://auth.phooey.foo/sign-in">Open web app ↗</a></div>
-<div class="option"><div><h3>iPhone and iPad</h3><p>iOS and iPadOS 18 or later. A signed release is pending.</p></div><b>Developer preview</b></div>
-<div class="option"><div><h3>Chrome</h3><p>Unzip the folder. In Extensions, enable developer mode and choose Load unpacked.</p></div><a href="./downloads/phooey-chrome.zip" download>Download ZIP ↓</a></div>
-<div class="option"><div><h3>Firefox</h3><p>Firefox 140 or later. Developer testing only. Use Load Temporary Add-on in about:debugging. This package is unsigned.</p></div><a href="./downloads/phooey-firefox.zip" download>Unsigned ZIP ↓</a></div>
-<p class="note">Keep Phooey Auth open and unlocked in the same browser window. The extension follows your web vault and locks with it. Version 0.2.1 · <a href="./downloads/checksums.txt">Checksums</a> · <a href="./downloads/extension-source.zip">Source</a></p>
-<details><summary>How do I update the extension?</summary><p>Download the new ZIP, check its checksum and unzip it. For Chrome, replace the files in the same folder and choose Reload in Extensions. For Firefox, reload the temporary add-on from the updated folder. Temporary installations may disappear on restart. Allow access to the Phooey Auth site. Sign in and unlock in the web app. If you have multiple vaults open, choose one in the popup.</p></details>
-<details><summary>When can the extension fill a code?</summary><p>Open the extension on an HTTPS page you’ve approved by exact hostname. Choose Fill beside the matching account. Review the digits before submitting. If the page changes or the field is unclear, use Copy or refresh the popup. If the web app is closed or locked, use Open Phooey Auth to return to it.</p></details></section>
-</main><footer><span>phooey! auth</span><a href="./assets/DM-Sans-OFL.txt">DM Sans</a><a href="./assets/Nunito-OFL.txt">Nunito</a></footer></div></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta
+      name="description"
+      content="Find and copy your sign-in codes with Phooey Auth. Explore the sample vault, iOS AutoFill and browser extensions."
+    />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>phooey! auth · Your sign-in codes</title>
+    <link rel="icon" href="./assets/icon128.png" />
+    <link rel="stylesheet" href="./site.css" />
+    <script src="./site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="./"
+        ><img src="./assets/phooey.svg" alt="phooey!" /><img
+          src="./assets/phooey-dark.svg"
+          alt="phooey!"
+        />auth</a
+      >
+      <nav aria-label="Main">
+        <a href="https://auth.phooey.foo/#demo">Live demo</a><a href="#guide">How it works</a
+        ><a href="#downloads">Downloads</a
+        ><a href="https://auth.phooey.foo/sign-in" class="pill">Open Phooey</a>
+        <button id="theme" aria-label="Switch to Midnight">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 13a9 9 0 1 1-10-10 7.6 7.6 0 0 0 10 10Z" /></svg
+          ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3" />
+          </svg>
+        </button>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="title">
+        <div class="sample codes" aria-hidden="true">
+          <strong>Favorite codes</strong>
+          <div>
+            <i class="peach"
+              ><svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+                <rect x="2" y="4" width="20" height="16" rx="2" /></svg></i
+            >Mail<b>482 061</b>
+          </div>
+          <div>
+            <i class="blue"
+              ><svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 12h.01" />
+                <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+                <path d="M22 13a18.15 18.15 0 0 1-20 0" />
+                <rect width="20" height="14" x="2" y="6" rx="2" /></svg></i
+            >Work<b>705 348</b>
+          </div>
+          <div>
+            <i class="mint"
+              ><svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M16 10a4 4 0 0 1-8 0" />
+                <path d="M3.103 6.034h17.794" />
+                <path
+                  d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"
+                /></svg></i
+            >Shopping<b>163 927</b>
+          </div>
+        </div>
+        <div class="intro">
+          <h1 id="title">Your sign-in codes,<br /><em>one tap away.</em></h1>
+          <p>Tap a row to copy a code, or let AutoFill enter it for you on iPhone and iPad.</p>
+          <div class="actions">
+            <a class="primary" href="https://auth.phooey.foo/sign-up">Get started</a
+            ><a class="secondary" href="https://auth.phooey.foo/sign-in">Sign in</a>
+          </div>
+          <small>Development preview · Use sample accounts only</small>
+        </div>
+        <div class="sample verification" aria-hidden="true">
+          <strong>Verification code</strong>
+          <div class="digits"><b>4</b><b>8</b><b>2</b><b>0</b><b>6</b><b>1</b></div>
+          <span
+            ><svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <path d="m16 9-5.5 5.5L8 12" />
+            </svg>
+            Code copied</span
+          >
+        </div>
+      </section>
+      <section id="preview" aria-label="App preview">
+        <div class="views" role="group" aria-label="Choose a preview">
+          <button aria-controls="web" aria-pressed="true">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect width="20" height="14" x="2" y="3" rx="2" />
+              <line x1="8" x2="16" y1="21" y2="21" />
+              <line x1="12" x2="12" y1="17" y2="21" />
+            </svg>
+            Web
+          </button>
+          <button aria-controls="iphone" aria-pressed="false">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="6" y="2" width="12" height="20" rx="2" ry="2" />
+              <path d="M12 18h.01" />
+            </svg>
+            iPhone
+          </button>
+          <button aria-controls="autofill" aria-pressed="false">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"
+              />
+              <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" />
+            </svg>
+            AutoFill
+          </button>
+        </div>
+        <div class="stage">
+          <figure id="web">
+            <img
+              class="light"
+              src="./assets/web-mist.png"
+              alt="Web app with eight sample accounts and their sign-in codes"
+              width="1800"
+              height="1089"
+            /><img
+              class="night"
+              src="./assets/web-midnight.png"
+              alt="Midnight web app with eight sample accounts and their sign-in codes"
+              width="1800"
+              height="1089"
+            />
+          </figure>
+          <figure id="iphone" hidden>
+            <div class="device">
+              <img
+                class="light"
+                src="./assets/iPhone-Spacious.png"
+                alt="Spacious code list in Mist, with fictional accounts"
+                width="1206"
+                height="2622"
+                loading="lazy"
+              /><img
+                class="night"
+                src="./assets/iPhone-Compact.png"
+                alt="Compact code list in Midnight, with fictional accounts"
+                width="1206"
+                height="2622"
+                loading="lazy"
+              />
+            </div>
+          </figure>
+          <figure id="autofill" hidden>
+            <div class="device">
+              <img
+                class="light"
+                src="./assets/AutoFill-Mist.png"
+                alt="iOS AutoFill asks which Phooey Auth profile to use"
+                width="1206"
+                height="2622"
+                loading="lazy"
+              /><img
+                class="night"
+                src="./assets/AutoFill-Midnight.png"
+                alt="iOS AutoFill asks which Phooey Auth profile to use in Midnight"
+                width="1206"
+                height="2622"
+                loading="lazy"
+              />
+            </div>
+          </figure>
+        </div>
+        <div class="caption">
+          <p aria-live="polite">Search your accounts and click a row to copy its code.</p>
+          <a href="https://auth.phooey.foo/#demo"
+            ><svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"
+              />
+              <circle cx="12" cy="12" r="10" />
+            </svg>
+            Open live demo</a
+          >
+        </div>
+      </section>
+      <section class="guide" id="guide">
+        <div class="feature">
+          <h2>
+            Where do the<br />
+            codes live?
+          </h2>
+          <div class="split">
+            <article>
+              <i class="peach"
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="6" y="2" width="12" height="20" rx="2" ry="2" />
+                  <path d="M12 18h.01" /></svg
+              ></i>
+              <h3>On your device</h3>
+              <p>
+                Choose <b>Use on this device</b> on iPhone or iPad. No email required. In a service’s
+                two-factor settings, choose an authenticator app. Scan the QR code or enter its setup key
+                in Phooey.
+              </p>
+            </article>
+            <article>
+              <i class="mint"
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" /></svg
+              ></i>
+              <h3>Across your devices</h3>
+              <p>
+                Create an account with your email and a password of at least 15 characters. Your device
+                encrypts your codes’ setup keys before syncing. Use separate profiles for work and
+                personal accounts.
+              </p>
+            </article>
+          </div>
+        </div>
+        <div class="faq">
+          <h2>Common questions</h2>
+          <div>
+            <details>
+              <summary>How do I fill a code?</summary>
+              <p>
+                Search for a service, check the account name and tap the row. Paste the digits before the
+                countdown ends. To use iOS AutoFill, enable Phooey Auth in Settings, then approve the
+                exact hostname in the account editor. Verify before each fill.
+              </p>
+            </details>
+            <details>
+              <summary>What if I forget my password?</summary>
+              <p>
+                In account security, save and activate a recovery code. Keep it somewhere private outside
+                the vault. Use it once to set a new password. Email alone can’t open a vault.
+              </p>
+            </details>
+            <details>
+              <summary>How do I move or back up my codes?</summary>
+              <p>
+                Choose Import and export, then save an encrypted backup of each profile. A backup
+                captures that moment. Later changes need a new export. A local vault can be lost if you
+                remove the app without a backup.
+              </p>
+            </details>
+            <details>
+              <summary>What information leaves my device?</summary>
+              <p>
+                For sync, the service receives your email, session details, encrypted contents and
+                request metadata. The app requests the same set of public service logos from Brandfetch
+                for everyone. It can see your network address and the app origin. Account names and setup
+                keys stay on your device. You control which labels and domains are shared with iOS for
+                suggestions.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section id="downloads">
+        <h2>Choose your device</h2>
+        <div class="option">
+          <i class="blue"
+            ><svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+              <path d="M2 12h20" /></svg
+          ></i>
+          <div>
+            <h3>Web</h3>
+            <p>Sign in to a synced profile in your browser.</p>
+          </div>
+          <a href="https://auth.phooey.foo/sign-in">Open web app</a>
+        </div>
+        <div class="option">
+          <i class="mint"
+            ><svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="6" y="2" width="12" height="20" rx="2" ry="2" />
+              <path d="M12 18h.01" /></svg
+          ></i>
+          <div>
+            <h3>iPhone and iPad</h3>
+            <p>iOS and iPadOS 18 or later. A signed release is pending.</p>
+          </div>
+          <b>Developer preview</b>
+        </div>
+        <div class="option">
+          <i class="peach"
+            ><svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect width="18" height="18" x="3" y="3" rx="2" />
+              <path d="M3 9h18" />
+              <path d="M9 21V9" /></svg
+          ></i>
+          <div>
+            <h3>Chrome</h3>
+            <p>Unzip the folder. In Extensions, enable developer mode and choose Load unpacked.</p>
+          </div>
+          <a href="./downloads/phooey-chrome.zip" download>Download ZIP ↓</a>
+        </div>
+        <div class="option">
+          <i class="lilac"
+            ><svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"
+              /></svg
+          ></i>
+          <div>
+            <h3>Firefox</h3>
+            <p>
+              Firefox 140 or later. Developer testing only. Use Load Temporary Add-on in about:debugging.
+              This package is unsigned.
+            </p>
+          </div>
+          <a href="./downloads/phooey-firefox.zip" download>Unsigned ZIP ↓</a>
+        </div>
+        <p class="note">
+          Keep Phooey Auth open and unlocked in the same browser window. The extension follows your web
+          vault and locks with it. Version 0.2.1 · <a href="./downloads/checksums.txt">Checksums</a> ·
+          <a href="./downloads/extension-source.zip">Source</a>
+        </p>
+        <details>
+          <summary>How do I update the extension?</summary>
+          <p>
+            Download the new ZIP, check its checksum and unzip it. For Chrome, replace the files in the
+            same folder and choose Reload in Extensions. For Firefox, reload the temporary add-on from
+            the updated folder. Temporary installations may disappear on restart. Allow access to the
+            Phooey Auth site. Sign in and unlock in the web app. If you have multiple vaults open, choose
+            one in the popup.
+          </p>
+        </details>
+        <details>
+          <summary>When can the extension fill a code?</summary>
+          <p>
+            Open the extension on an HTTPS page you’ve approved by exact hostname. Choose Fill beside the
+            matching account. Review the digits before submitting. If the page changes or the field is
+            unclear, use Copy or refresh the popup. If the web app is closed or locked, use Open Phooey
+            Auth to return to it.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <span>phooey! auth</span><a href="./assets/DM-Sans-OFL.txt">DM Sans</a
+      ><a href="./assets/Nunito-OFL.txt">Nunito</a><a href="./assets/lucide-LICENSE.txt">Lucide</a>
+    </footer>
+  </body>
+</html>

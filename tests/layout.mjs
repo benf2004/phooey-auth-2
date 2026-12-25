@@ -43,7 +43,8 @@ try {
     await p.waitForTimeout(900)
     if (width === 1280) await p.screenshot({ path: '../Phooey-Auth-Web-Running.png' })
     for (const spacing of ['Spacious', 'Compact']) {
-      await p.selectOption('.density select', spacing)
+      const compact = await p.locator('body.compact').isVisible()
+      if (compact !== (spacing === 'Compact')) await p.click('.density')
       assert.equal(await p.evaluate(() => document.body.scrollWidth), width)
     }
     console.log('Layout and navigation passed', width)

@@ -380,7 +380,7 @@ try {
   const last = await open()
   await last.run(() => document.querySelector('#lock').click())
   await until(
-    () => last.run(() => document.querySelector('#title').textContent === 'Vault locked'),
+    () => last.run(() => document.querySelector('#title').textContent === 'Web vault locked'),
     'web lock',
   )
   assert.equal(await app.evaluate(() => window.vault), null)

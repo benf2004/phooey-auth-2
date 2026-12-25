@@ -119,13 +119,13 @@ struct Editor: View {
             } else if cameraUnavailable {
               Text(
                 cameraDenied
-                  ? "Allow Camera in Settings to scan a QR code. You can also paste a setup link or enter the key below."
-                  : "QR scanning is unavailable. Find the setup key in the service’s two-factor settings, then paste the link or enter the key below."
+                  ? "Allow camera access in Settings to scan."
+                  : "Camera unavailable. Find the setup key in the service’s two-factor settings."
               )
             }
           }
         }
-        Section("Account") {
+        Section {
           TextField("Service", text: $value.issuer)
           TextField("Email or username", text: $value.account).textInputAutocapitalization(.never)
           if isNew && !supplied {

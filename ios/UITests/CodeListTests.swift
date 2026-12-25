@@ -13,7 +13,7 @@ final class CodeListTests: XCTestCase {
     continueAfterFailure = false
     app.launchArguments = ["-sample", "-compact", "-AppleLanguages", "(en)"] + extra
     app.launch()
-    XCTAssertTrue(app.buttons["Add account"].firstMatch.waitForExistence(timeout: 15))
+    XCTAssertTrue(app.buttons["vaultMore"].firstMatch.waitForExistence(timeout: 15))
   }
   func row(_ text: String) -> XCUIElement {
     app.buttons.matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch
@@ -35,7 +35,10 @@ final class CodeListTests: XCTestCase {
   }
   func testAutoFillMidnightCancel() {
     continueAfterFailure = false
-    app.launchArguments = ["-test-fill-sheet", "-test-midnight", "-AppleLanguages", "(en)"]
+    let initial = XCUIDevice.shared.appearance
+    defer { XCUIDevice.shared.appearance = initial }
+    XCUIDevice.shared.appearance = .dark
+    app.launchArguments = ["-test-fill-sheet", "-AppleLanguages", "(en)"]
     app.launch()
     let home = "Verify for home@example.test"
     XCTAssertTrue(app.buttons[home].firstMatch.waitForExistence(timeout: 12))
@@ -58,7 +61,10 @@ final class CodeListTests: XCTestCase {
   }
   func testAutoFillSearch() {
     continueAfterFailure = false
-    app.launchArguments = ["-test-fill-sheet", "-test-fill-many", "-test-midnight", "-AppleLanguages", "(en)"]
+    let initial = XCUIDevice.shared.appearance
+    defer { XCUIDevice.shared.appearance = initial }
+    XCUIDevice.shared.appearance = .dark
+    app.launchArguments = ["-test-fill-sheet", "-test-fill-many", "-AppleLanguages", "(en)"]
     app.launch()
     let field = app.textFields["Search accounts"].firstMatch
     let password = app.secureTextFields["Vault password"].firstMatch
@@ -153,24 +159,21 @@ final class CodeListTests: XCTestCase {
     XCTAssertGreaterThanOrEqual(first.frame.minX, 0)
     XCTAssertLessThanOrEqual(last.frame.maxX, app.frame.maxX)
     XCTAssertFalse(row("GitHub").exists)
-    let night = app.buttons["Use Mist"].firstMatch.exists
-    tap(night ? "Use Mist" : "Use Midnight")
-    XCTAssertTrue(
-      app.buttons[night ? "Use Midnight" : "Use Mist"].firstMatch.waitForExistence(timeout: 4))
+    XCTAssertFalse(app.buttons["Use Mist"].exists || app.buttons["Use Midnight"].exists)
     first.tap()
     XCTAssertTrue(app.buttons["Add account"].firstMatch.waitForExistence(timeout: 5))
   }
   func testDeviceOnlyReturnAndBackup() throws {
     continueAfterFailure = false
     let suffix = String(UUID().uuidString.prefix(6))
-    app.launchArguments = ["-night", "NO", "-AppleLanguages", "(en)"]
+    app.launchArguments = ["-AppleLanguages", "(en)"]
     app.launch()
     if app.buttons["Add profile"].firstMatch.waitForExistence(timeout: 3) { tap("Add profile") }
     tap("Use on this device")
     let field = app.textFields["Profile name"].firstMatch
     XCTAssertTrue(field.waitForExistence(timeout: 5))
     XCTAssertEqual(field.value as? String, "Personal")
-    XCTAssertTrue(app.staticTexts["Only on this device"].exists)
+    XCTAssertTrue(app.buttons["Create profile"].exists)
     func capture(_ label: String) {
       let view = XCTAttachment(screenshot: app.screenshot())
       view.name = label
@@ -220,8 +223,27 @@ final class CodeListTests: XCTestCase {
     XCTAssertEqual(toggle.value as? String, "1")
     tap("Remove profile from device")
     tap("Remove " + title)
-    XCTAssertTrue(app.buttons["Use Midnight"].firstMatch.waitForExistence(timeout: 5))
+    XCTAssertTrue(app.buttons["Sign in"].firstMatch.waitForExistence(timeout: 5))
     XCTAssertFalse(row(title).exists)
+  }
+  func testSignInAndSpacing() {
+    app.launch()
+    if app.buttons["Add profile"].firstMatch.waitForExistence(timeout: 2) { tap("Add profile") }
+    tap("Sign in")
+    XCTAssertTrue(app.textFields["Email"].waitForExistence(timeout: 4))
+    XCTAssertTrue(app.secureTextFields["Password"].exists)
+    let sign = XCTAttachment(screenshot: app.screenshot())
+    sign.name = "ios-sign-in"
+    sign.lifetime = .keepAlways
+    add(sign)
+    app.swipeDown()
+    tap("Sign in")
+    XCTAssertTrue(app.staticTexts["Enter a valid email address."].waitForExistence(timeout: 4))
+    tap("Use recovery code")
+    tap("Cancel")
+    open()
+    tap("Use spacious spacing")
+    tap("Use compact spacing")
   }
   func testEmptyVaultActions() {
     open(["-sample-empty"])
@@ -561,7 +583,7 @@ final class CodeListTests: XCTestCase {
     XCTAssertEqual(service.value as? String, "Pho")
     XCTAssertTrue(service.waitForNonExistence(timeout: 10))
     XCTAssertFalse(row("Cloudflare").exists)
-    XCTAssertTrue(app.buttons["Use Midnight"].exists || app.buttons["Use Mist"].exists)
+    XCTAssertTrue(app.buttons["Sign in"].exists || app.buttons["Add profile"].exists)
   }
   func testManualSetupAndBackground() {
     open()
@@ -582,7 +604,7 @@ final class CodeListTests: XCTestCase {
     XCUIDevice.shared.press(.home)
     app.activate()
     XCTAssertTrue(
-      app.buttons["Use Midnight"].exists || app.buttons["Use Mist"].waitForExistence(timeout: 5))
+      app.buttons["Sign in"].firstMatch.waitForExistence(timeout: 5))
     XCTAssertFalse(service.exists)
     XCTAssertFalse(row("Cloudflare").exists)
   }
@@ -600,6 +622,14 @@ final class CodeListTests: XCTestCase {
       email.tap()
       email.typeText(address)
       tap("Send code")
+      let verify = app.textFields["Six-digit code"].firstMatch
+      XCTAssertTrue(verify.waitForExistence(timeout: 6))
+      app.swipeDown()
+      XCUIDevice.shared.press(.home)
+      app.activate()
+      XCTAssertTrue(verify.waitForExistence(timeout: 5))
+      tap("Leave setup")
+      tap("Keep setting up")
       tap("Change email")
       XCTAssertTrue(email.isEnabled)
       XCTAssertEqual(email.value as? String, address)
@@ -640,7 +670,8 @@ final class CodeListTests: XCTestCase {
         throw VaultTestFailure.passwordPolicy
       }
       XCTAssertTrue(app.secureTextFields["Confirm password"].exists)
-      tap("Cancel")
+      tap("Leave setup")
+      app.alerts.buttons["Leave setup"].tap()
       XCTAssertFalse(app.secureTextFields["Confirm password"].exists)
     }
     // Optional paired UI suite. The runner creates a disposable web account
@@ -689,7 +720,7 @@ final class CodeListTests: XCTestCase {
         XCTAssertTrue(email.waitForExistence(timeout: 5))
         email.tap()
         email.typeText(address)
-        tap("Continue")
+        XCTAssertTrue(app.secureTextFields["Password"].exists)
         enterPassword()
       }
       func enterPassword() {

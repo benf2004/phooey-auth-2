@@ -65,7 +65,7 @@ for (const browser of ['chrome', 'firefox']) {
     icons: { 128: 'assets/icon128.png' },
     name: local || integration ? 'Phooey Auth · Local preview' : 'Phooey Auth',
     host_permissions: [origin.replace(/:\d+$/, '') + '/*'],
-    version: '0.2.1',
+    version: '0.2.2',
     action: { default_popup: 'popup.html' },
     permissions: ['activeTab', 'storage', 'scripting', ...(firefox ? ['clipboardWrite'] : [])],
     content_security_policy: {

@@ -104,6 +104,9 @@ try {
   await other.close()
   await locked(live)
   await live.click('#retry')
+  await live.waitForSelector('#choices button')
+  assert.equal(await live.locator('.row').count(), 0)
+  await live.getByRole('button', { name: 'Use Personal, Live' }).click()
   await live.waitForSelector('.row')
   await app.evaluate(() => {
     window.vault = null

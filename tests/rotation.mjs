@@ -105,7 +105,7 @@ try {
   await a
     .locator('dialog [type=file]')
     .setInputFiles({ name: 'unsynced.json', mimeType: 'application/json', buffer: Buffer.from(text) })
-  await click(a, 'Review')
+  await click(a, 'Review import')
   await a.fill('dialog [name=password]', current)
   await click(a, 'Review accounts')
   await a.getByText('Cannot open this backup.', { exact: false }).waitFor()

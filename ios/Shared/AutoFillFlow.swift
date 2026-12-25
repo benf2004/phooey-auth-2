@@ -280,7 +280,7 @@ struct AutoFillSheet: View {
             } header: {
               FillHeading(host: session.target.host, subtitle: "Choose a profile", colors: colors)
             } footer: {
-              Text("Verify your identity each time you fill a code.").foregroundStyle(
+              Text("Every fill requires verification.").foregroundStyle(
                 colors.secondary)
             }
           }

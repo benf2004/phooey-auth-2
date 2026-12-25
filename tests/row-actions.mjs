@@ -35,7 +35,7 @@ try {
       assert(await more.isVisible())
       await more.tap()
     } else {
-      assert(!(await more.isVisible()))
+      assert(await more.isVisible())
       await main.focus()
       assert(await more.isVisible())
       await page.keyboard.press('Tab')
@@ -77,7 +77,8 @@ try {
     assert.equal(await rows.count(), 8)
     assert.equal(await page.evaluate(() => window.copied.length), 0)
     for (const size of ['Spacious', 'Compact']) {
-      await page.selectOption('.density select', size)
+      if ((await page.locator('body.compact').isVisible()) !== (size === 'Compact'))
+        await page.click('.density')
       const before = await main.boundingBox()
       await main.locator('.seconds').click()
       await main.locator('.confirm').waitFor()
@@ -123,7 +124,8 @@ try {
     )
     assert.match(await long.locator('.code').textContent(), /^\d{4} \d{4}$/)
     for (const mode of ['Spacious', 'Compact']) {
-      await page.selectOption('.density select', mode)
+      if ((await page.locator('body.compact').isVisible()) !== (mode === 'Compact'))
+        await page.click('.density')
       await long.scrollIntoViewIfNeeded()
       if (process.env.PA_ROW_SHOTS) {
         await page.screenshot({

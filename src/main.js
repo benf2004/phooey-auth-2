@@ -1,3 +1,4 @@
+import { startCamera } from './camera.js'
 import { withinLease } from './lease.js'
 import { parseLines, exportLinks, merge, domains, maxFile } from './portable.js'
 import otpTemplate from './otp-template.txt'
@@ -13,8 +14,8 @@ import {
   LockKeyhole,
   Plus,
   Search,
-  ListFilter,
-  ChevronDown,
+  Copy,
+  Camera,
   Check,
   X,
   Trash2,
@@ -38,8 +39,8 @@ const icons = {
   lock: LockKeyhole,
   plus: Plus,
   search: Search,
-  density: ListFilter,
-  down: ChevronDown,
+  copy: Copy,
+  camera: Camera,
   check: Check,
   close: X,
   trash: Trash2,
@@ -73,7 +74,7 @@ const $ = (sel) => document.querySelector(sel)
 const field = $('.search input'),
   dialog = $('dialog'),
   content = $('#content'),
-  spacing = $('.density select')
+  spacing = $('.density')
 const el = (tag, cls = '', text = '') => {
   const n = document.createElement(tag)
   n.className = cls
@@ -107,13 +108,24 @@ $('#gateTheme').onclick = $('#theme').onclick = () => {
   theme(night)
   localStorage.theme = night ? 'night' : 'mist'
 }
-spacing.value = localStorage.spacing ?? (innerWidth > 820 ? 'Compact' : 'Spacious')
+let compact = localStorage.spacing ? localStorage.spacing === 'Compact' : innerWidth > 820
 function layout() {
-  document.body.classList.toggle('compact', spacing.value === 'Compact')
+  document.body.classList.toggle('compact', compact)
+  spacing.title = compact ? 'Use spacious spacing' : 'Use compact spacing'
+  spacing.setAttribute('aria-label', spacing.title)
+  spacing.setAttribute('aria-description', compact ? 'Currently compact' : 'Currently spacious')
+  const arrows = compact
+    ? 'M2 6.4V2H6.4 M13.6 2H18V6.4 M18 13.6V18H13.6 M6.4 18H2V13.6'
+    : 'M2.6 7H7V2.6 M13 2.6V7H17.4 M17.4 13H13V17.4 M7 17.4V13H2.6'
+  spacing.innerHTML =
+    '<svg width="20" height="20" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2L7 7 M18 2L13 7 M18 18L13 13 M2 18L7 13 ' +
+    arrows +
+    '"/></svg>'
 }
-spacing.onchange = () => {
-  localStorage.spacing = spacing.value
+spacing.onclick = () => {
+  compact = !compact
   layout()
+  localStorage.spacing = compact ? 'Compact' : 'Spacious'
 }
 layout()
 let session = null,
@@ -185,7 +197,10 @@ function notify(text) {
   $('#notice').textContent = text
   noticeTimer = setTimeout(() => ($('#notice').textContent = ''), 3500)
 }
+let stopCamera
 function modal(title) {
+  stopCamera?.()
+  stopCamera = undefined
   closeActions()
   $('#error').textContent = ''
   content.replaceChildren()
@@ -203,7 +218,11 @@ new MutationObserver(() => {
 }).observe(dialogError, { childList: true })
 $('#close').onclick = () => dialog.close()
 dialog.onclose = () => {
-  if (!dialog.open) content.replaceChildren()
+  if (!dialog.open) {
+    stopCamera?.()
+    stopCamera = undefined
+    content.replaceChildren()
+  }
 }
 function resetRecoveryOffers() {
   for (const row of document.querySelectorAll('.recovery-offer')) {
@@ -233,6 +252,7 @@ async function gate(
   dialog.close()
   content.replaceChildren()
   $('.rows').replaceChildren()
+  if ($('.first-use')) $('.bar').append($('.add'))
   for (const id of [
     '#title',
     '#status',
@@ -249,6 +269,7 @@ async function gate(
     $(id).textContent = ''
   $('#vault').hidden = true
   $('#gate').hidden = false
+  $('.try').hidden = false
   try {
     $('#local').hidden = local || !dev
     if (!local) {
@@ -476,6 +497,18 @@ async function copy(e, b) {
     if (seq === copySeq) notify('Couldn’t copy. Allow clipboard access and try again.')
   }
 }
+// Hide only the generated subtitle for a unique issuer. A literal account
+// named “Personal account” and identities hidden by filtering still count.
+function accountLabels(entries) {
+  const seen = new Set(),
+    repeated = new Set()
+  for (const entry of entries) {
+    const key = entry.issuer.toLowerCase()
+    if (seen.has(key)) repeated.add(key)
+    seen.add(key)
+  }
+  return (e) => e.account || (repeated.has(e.issuer.toLowerCase()) ? 'Personal account' : '')
+}
 function render() {
   // The old controls may have been filtered out or removed during a copy.
   copySeq++
@@ -490,15 +523,22 @@ function render() {
   $('#all span').textContent = all.length
   $('#stars span').textContent = all.filter((e) => e.favorite).length
   $('.bar h1').textContent = stars ? 'Favorites' : 'All codes'
-  $('.count').textContent = visible.length + (visible.length === 1 ? ' account' : ' accounts')
+  $('.count').textContent =
+    q && visible.length ? visible.length + (visible.length === 1 ? ' match' : ' matches') : ''
+  const firstUse = !q && !stars && !all.length
+  $('.panel').classList.toggle('first-use', firstUse)
+  $('#vault nav').hidden = firstUse
   const empty = $('#empty')
+  empty.setAttribute('role', 'status')
   empty.hidden = !!visible.length
+  const addButton = $('.add')
   empty.textContent = q
-    ? 'No matching accounts'
+    ? 'No matches for “' + field.value.trim() + '”'
     : stars
       ? 'Choose a star in Manage accounts to add a favorite.'
-      : 'Add your first account to see its codes here.'
-  if (!q && !stars && !all.length) empty.append(button('link', 'Import accounts', importFile))
+      : 'No codes yet'
+  if (firstUse) empty.append(addButton, button('link', 'Import accounts', importFile))
+  else if (!addButton.closest('.bar')) $('.bar').append(addButton)
   if (q)
     empty.append(
       button('link', 'Clear search', () => {
@@ -511,10 +551,11 @@ function render() {
   list.replaceChildren()
   clock.clear()
   closeActions()
+  const subtitle = accountLabels(all)
   visible.forEach((e) => {
     const b = button('row', '', () => copy(e, b)),
       name = el('span', 'name', e.issuer)
-    if (e.favorite) {
+    if (e.favorite && !stars) {
       const star = icon('star', 14)
       star.setAttribute('fill', 'var(--gold)')
       star.setAttribute('stroke', 'var(--gold)')
@@ -528,9 +569,12 @@ function render() {
       time = el('span', 'seconds'),
       done = el('span', 'confirm', 'Copied')
     done.prepend(icon('check', 19))
-    identity.append(name, el('span', 'email', e.account || 'Personal account'))
+    identity.append(name)
+    if (subtitle(e)) identity.append(el('span', 'email', subtitle(e)))
     const readout = el('span', 'readout')
-    readout.append(code, done)
+    const cue = icon('copy', 16)
+    cue.classList.add('copy-cue')
+    readout.append(code, cue, done)
     b.append(box, identity, readout, time)
     b.dataset.entry = e.id
     const item = el('div', 'entry-row')
@@ -602,7 +646,15 @@ function add(existing, setup) {
   input.name = 'domains'
   input.placeholder = 'login.example.com'
   input.value = existing?.domains?.join(', ') || ''
-  sites.append(input)
+  const hint = el(
+    'small',
+    'muted',
+    'Separate exact hosts with commas. Approve each subdomain separately.',
+  )
+  hint.id = 'domain-hint'
+  input.setAttribute('aria-describedby', hint.id)
+  input.setAttribute('aria-label', 'Approved AutoFill domains')
+  sites.append(input, hint)
   const advanced = form.querySelector('details')
   ;(advanced || form.querySelector('.primary')).before(sites)
   if (advanced) {
@@ -634,12 +686,47 @@ function add(existing, setup) {
       el('p', 'muted', setup.algorithm + ' · ' + setup.digits + ' digits · ' + setup.period + 's'),
     )
   }
-  content.append(form)
-  if (!existing)
-    content.append(
-      button('link', setup ? 'Choose another setup' : 'Import file, QR image or links', importFile),
-    )
-  form.elements.issuer.focus()
+  if (!existing && !setup) {
+    const sources = el('div', 'sources')
+    const scan = button('plain', 'Scan QR code', () => {
+      const preview = el('div', 'camera')
+      const video = el('video')
+      video.muted = true
+      video.playsInline = true
+      video.autoplay = true
+      video.setAttribute('aria-label', 'Camera preview')
+      const status = el('p', 'muted', 'Waiting for camera access…')
+      status.setAttribute('role', 'status')
+      const back = (message = '') => {
+        stopCamera?.()
+        stopCamera = undefined
+        preview.remove()
+        sources.hidden = form.hidden = false
+        $('#error').textContent = message
+        scan.focus()
+      }
+      const cancel = button('plain', 'Cancel scan', () => back())
+      preview.append(
+        video,
+        status,
+        el('small', 'muted', 'Images stay on this device. Review the account before saving.'),
+        cancel,
+      )
+      sources.hidden = form.hidden = true
+      content.append(preview)
+      $('#error').textContent = ''
+      cancel.focus()
+      stopCamera = startCamera(video, status, (result) => add(undefined, result), back)
+    })
+    scan.prepend(icon('camera'))
+    sources.append(scan, button('link', 'Import file, QR image or links', importFile))
+    content.append(sources, form)
+    scan.focus()
+  } else {
+    content.append(form)
+    if (setup) content.append(button('link', 'Choose another setup', () => add()))
+    form.elements.issuer.focus()
+  }
   form.onsubmit = async (event) => {
     event.preventDefault()
     try {
@@ -815,15 +902,16 @@ function accountActions(e, managed) {
 function manage() {
   modal('Manage accounts')
   if (session.cloud) content.append(button('plain', 'Account and security', cloud.security))
-  content.append(button('plain', 'Import and export', transfers))
+  content.append(button('link', 'Import and export', transfers))
   if (!session.entries.length) content.append(button('plain', 'Add account', () => add()))
+  const subtitle = accountLabels(session.entries)
   for (const e of session.entries) {
     const row = el('div', 'manage'),
       name = el('span', '', e.issuer)
-    name.append(el('small', '', e.account || 'Personal account'))
+    if (subtitle(e)) name.append(el('small', '', subtitle(e)))
     row.append(name)
     for (const [symbol, label, action] of accountActions(e, true)) {
-      const b = button('round', '', action),
+      const b = button('round ' + symbol, '', action),
         svg = icon(symbol, 19)
       if (symbol === 'star' && e.favorite) svg.setAttribute('fill', 'currentColor')
       b.title = label + ' ' + e.issuer + ' ' + e.account
@@ -860,6 +948,7 @@ function transfers() {
   const thisSession = session
   modal('Import and export')
   content.append(
+    button('plain', 'Import file, QR image or links', importFile),
     el(
       'p',
       'muted',
@@ -869,8 +958,7 @@ function transfers() {
   )
   const menu = el('div', 'fields')
   menu.append(
-    button('plain', 'Import file, QR image or links', importFile),
-    button('plain', 'Save encrypted backup', () => {
+    button('primary', 'Save encrypted backup', () => {
       modal('Encrypted backup')
       const form = el('form', 'fields')
       form.innerHTML =
@@ -930,7 +1018,7 @@ function transfers() {
         }
       }
     }),
-    button('plain', 'Transfer as plain text', () => {
+    button('link', 'Transfer as plain text', () => {
       modal('Export all setup keys?')
       content.append(
         el(
@@ -1027,7 +1115,7 @@ function importFile() {
   const form = el('form', 'fields'),
     current = session
   form.innerHTML =
-    '<label>OTP file, backup or QR image<input type="file" accept=".otp,.otpauth,.txt,.json,text/plain,image/png,image/jpeg" name="file"></label><label>Or paste setup links or a Phooey backup<textarea autocapitalize="off" autocorrect="off" rows="4" spellcheck="false" name="links" autocomplete="off"></textarea></label><button class="primary">Review</button>'
+    '<label>OTP file, backup or QR image<input type="file" accept=".otp,.otpauth,.txt,.json,text/plain,image/png,image/jpeg" name="file"></label><label>Or paste setup links or a Phooey backup<textarea autocapitalize="off" autocorrect="off" rows="4" spellcheck="false" name="links" autocomplete="off"></textarea></label><button class="primary">Review import</button>'
   content.append(
     el(
       'p',
@@ -1092,7 +1180,7 @@ function importFile() {
     } finally {
       if (live()) {
         submit.disabled = false
-        submit.textContent = 'Review'
+        submit.textContent = 'Review import'
         form.elements.file.disabled = form.elements.links.disabled = false
       }
     }

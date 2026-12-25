@@ -267,7 +267,7 @@ try {
   console.log('Narrow conflict comparison, required choice and independent domain approvals passed')
   await other.click('#cloudSettings')
   await other.context().setOffline(true)
-  await other.getByRole('button', { name: 'Sign out', exact: true }).click()
+  await other.getByRole('button', { name: 'Sign out of this browser', exact: true }).click()
   await other.waitForSelector('#access input[name=email]')
   assert.equal(await other.locator('.row').count(), 0)
   const tickets = () =>

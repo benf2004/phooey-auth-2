@@ -59,7 +59,7 @@ try {
     await page
       .locator('.manage')
       .filter({ hasText: email })
-      .getByRole('button', { name: 'Forget' })
+      .getByRole('button', { name: /^Remove .* from this browser$/ })
       .click()
     await button('Remove from browser').click()
     await button(email).waitFor({ state: 'detached' })

@@ -805,3 +805,10 @@ footer span {
     font-size: 12px;
   }
 }
+
+.option a[download] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}

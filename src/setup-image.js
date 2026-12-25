@@ -37,19 +37,37 @@ export async function readSetupImage(file) {
   const image = await createImageBitmap(file).catch(() => {
     throw Error('Choose a readable PNG or JPEG image.')
   })
+  try {
+    return decode(image, image.width, image.height, 2048)
+  } finally {
+    image.close()
+  }
+}
+
+export function readCameraFrame(video) {
+  return decode(video, video.videoWidth, video.videoHeight, 960, true)
+}
+
+class SetupError extends Error {
+  name = 'SetupError'
+}
+
+function decode(image, w, h, limit, scanning = false) {
   const canvas = document.createElement('canvas')
   let pixels
   try {
-    const scale = Math.min(1, 2048 / Math.max(image.width, image.height))
-    const width = (canvas.width = Math.max(1, Math.round(image.width * scale)))
-    const height = (canvas.height = Math.max(1, Math.round(image.height * scale)))
+    const scale = Math.min(1, limit / Math.max(w, h))
+    const width = (canvas.width = Math.max(1, Math.round(w * scale)))
+    const height = (canvas.height = Math.max(1, Math.round(h * scale)))
     const ctx = canvas.getContext('2d', { willReadFrequently: true })
     ctx.fillStyle = 'white'
     ctx.fillRect(0, 0, width, height)
     ctx.drawImage(image, 0, 0, width, height)
     pixels = ctx.getImageData(0, 0, width, height).data
     const first = jsQR(pixels, width, height)
-    if (!first?.data) throw Error('No readable QR code found. Choose a clear image with only one QR code.')
+    if (!first?.data && scanning) return null
+    if (!first?.data)
+      throw Error('No readable QR code found. Choose a clear image with only one QR code.')
     // Remove the first symbol and check for another before showing a review.
     const { topLeftCorner, topRightCorner, bottomRightCorner, bottomLeftCorner } = first.location
     ctx.beginPath()
@@ -59,19 +77,21 @@ export async function readSetupImage(file) {
     ctx.fill()
     pixels.fill(0)
     pixels = ctx.getImageData(0, 0, width, height).data
-    if (jsQR(pixels, width, height)) throw Error('Choose an image with only one QR code.')
+    if (jsQR(pixels, width, height))
+      throw new SetupError(
+        scanning ? 'Show only one QR code at a time.' : 'Choose an image with only one QR code.',
+      )
     try {
       const entries = parseLines(first.data)
       if (entries.length !== 1) throw Error()
       return entries[0]
     } catch {
-      throw Error(
+      throw new SetupError(
         'This QR code needs to contain one TOTP setup link. Check the service’s two-factor settings.',
       )
     }
   } finally {
     pixels?.fill(0)
     canvas.width = 0
-    image.close()
   }
 }

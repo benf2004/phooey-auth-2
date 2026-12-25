@@ -187,7 +187,7 @@ try {
     await web.click('.add')
     await click('Import file, QR image or links')
     await web.setInputFiles('dialog input[type=file]', before)
-    await click('Review')
+    await click('Review import')
     await web.fill('dialog [name=password]', rotated)
     await click('Review accounts')
     await web.getByText('Cannot open this backup.', { exact: false }).waitFor()

@@ -315,7 +315,7 @@ struct RootView: View {
   @StateObject var logos = Logos()
   @Environment(\.scenePhase) var phase
   @Environment(\.colorScheme) var scheme
-  @AppStorage("night") var dark = false
+  private var dark: Bool { scheme == .dark }
   @State var creating = false
   @State var restore = false
   @State var login = false
@@ -367,6 +367,21 @@ struct RootView: View {
       Profile(name: "design-team-london-studio@example.test", cloudOwner: UUID().uuidString),
     ]
   #endif
+  private func alternative(
+    _ title: String, _ detail: String, _ symbol: String, action: @escaping () -> Void
+  ) -> some View {
+    Button(action: action) {
+      HStack(spacing: 12) {
+        Image(systemName: symbol).frame(width: 24).accessibilityHidden(true)
+        VStack(alignment: .leading, spacing: 3) {
+          Text(title).font(.headline)
+          Text(detail).font(.subheadline).foregroundStyle(Color.authSecondary(dark))
+        }
+        Spacer(minLength: 0)
+        Image(systemName: "chevron.right").font(.footnote.bold()).accessibilityHidden(true)
+      }.padding(15).multilineTextAlignment(.leading)
+    }.accessibilityLabel(Text(title)).accessibilityHint(Text(detail))
+  }
   var landing: some View {
     ScrollView {
       VStack(spacing: 20) {
@@ -375,11 +390,6 @@ struct RootView: View {
           Text("auth").font(.system(size: 29, weight: .black, design: .rounded)).foregroundStyle(
             .tint)
           Spacer()
-          Button(dark ? "Use Mist" : "Use Midnight", systemImage: dark ? "sun.max" : "moon") {
-            dark.toggle()
-          }
-          .labelStyle(.iconOnly).font(.system(size: 21, weight: .medium)).frame(
-            width: 44, height: 44)
         }.padding(.bottom, 26)
         if model.pendingSetup != nil {
           HStack {
@@ -395,7 +405,7 @@ struct RootView: View {
           Text("Keep codes on this device or sync them with end-to-end encryption.")
             .foregroundStyle(.secondary).multilineTextAlignment(.center)
         } else {
-          Text("Choose a profile").font(.title.bold()).accessibilityAddTraits(.isHeader).frame(
+          Text("Profiles").font(.title.bold()).accessibilityAddTraits(.isHeader).frame(
             maxWidth: .infinity, alignment: .leading)
           VStack(spacing: 10) {
             ForEach(choices) { p in
@@ -442,12 +452,15 @@ struct RootView: View {
               Text("Create account").font(.headline).frame(maxWidth: .infinity, minHeight: 35)
             }
             .buttonStyle(.bordered).buttonBorderShape(.roundedRectangle(radius: 15))
-            Button("Use on this device", systemImage: "iphone") {
-              creating = true
-            }.frame(minHeight: 44)
-            Divider()
-            Button("Restore backup", systemImage: "lock.doc") { restore = true }.frame(
-              minHeight: 44)
+            VStack(spacing: 0) {
+              alternative(
+                "Use on this device", "Keep codes here without a cloud account.", "iphone"
+              ) { creating = true }
+              Divider().padding(.leading, 52)
+              alternative(
+                "Restore backup", "Open an encrypted backup as a separate profile.", "lock.doc"
+              ) { restore = true }
+            }.background(Color.vaultPaper(scheme), in: RoundedRectangle(cornerRadius: 15))
             #if DEBUG
               Button("Explore sample accounts") { model.sample() }.font(.callout)
             #endif
@@ -465,16 +478,24 @@ struct RootView: View {
       if let copy = model.previous {
         PreviousCopyView(model: model, profile: copy.profile).id(copy.profile.revision)
       } else if let p = model.active {
-        Codes(model: model, p: p, dark: $dark).id(p.id)
+        Codes(model: model, p: p).id(p.id)
+      } else if login {
+        CloudSignIn(
+          model: model, mode: mode, email: signInEmail, local: selected,
+          onExit: {
+            login = false
+            selected = nil
+            signInEmail = ""
+          }
+        ).id(signInEmail)
       } else {
         NavigationStack {
-          landing.sheet(isPresented: $login) {
-            CloudSignIn(model: model, mode: mode, email: signInEmail, local: selected)
-          }.sheet(item: $imported) { profile in ImportedVault(model: model, profile: profile) }
-            .sheet(isPresented: $restore) { Transfers(model: model) }
-            .sheet(isPresented: $creating) {
-              LocalProfileForm(model: model)
-            }
+          landing.sheet(item: $imported) { profile in ImportedVault(model: model, profile: profile)
+          }
+          .sheet(isPresented: $restore) { Transfers(model: model) }
+          .sheet(isPresented: $creating) {
+            LocalProfileForm(model: model)
+          }
         }
       }
     }
@@ -538,15 +559,19 @@ struct RootView: View {
     .background(PrivacyCover(model: model).frame(width: 0, height: 0))
     .environmentObject(logos)
     .tint(dark ? Color(red: 0.76, green: 0.77, blue: 1) : Color(red: 0.19, green: 0.36, blue: 0.53))
-    .preferredColorScheme(dark ? .dark : .light)
     .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
     .onChange(of: phase) { _, v in
       if v == .background {
         SuggestionPublisher.shared.suspend()
         model.pendingSetup = nil
         linkParts = []
-        login = false
-        selected = nil
+        // Keep the unauthenticated flow mounted while retrieving an email code.
+        // The child clears entered secrets. Never keep an unlock screen or an open vault.
+        if selected != nil || model.active != nil {
+          login = false
+          selected = nil
+          signInEmail = ""
+        }
         creating = false
         restore = false
         imported = nil
@@ -588,8 +613,8 @@ struct RootView: View {
             model.entries[0].period = 120
           }
           if CommandLine.arguments.contains("-sample-empty") { model.entries = [] }
-          dark = CommandLine.arguments.contains("-sample-midnight")
-          UserDefaults.standard.set(CommandLine.arguments.contains("-sample-compact"), forKey: "compact")
+          UserDefaults.standard.set(
+            CommandLine.arguments.contains("-sample-compact"), forKey: "compact")
         }
         #if targetEnvironment(simulator)
           if let step = CommandLine.arguments.first(where: {
@@ -628,7 +653,6 @@ struct RootView: View {
           }
         #endif
         if CommandLine.arguments.contains("-compact") {
-          dark = true
           UserDefaults.standard.set(true, forKey: "compact")
         }
       #endif
@@ -1143,7 +1167,11 @@ struct RootView: View {
 struct Codes: View {
   @ObservedObject var model: VaultModel
   let p: Profile
-  @Binding var dark: Bool
+  @Environment(\.colorScheme) private var scheme
+  private var dark: Bool { scheme == .dark }
+  private var firstUse: Bool {
+    model.entries.isEmpty && !favorites && query.isEmpty && !manage && model.pendingSetup == nil
+  }
   @AppStorage("compact") var compact = false
   @State var query = ""
   @State var favorites = false
@@ -1229,10 +1257,6 @@ struct Codes: View {
         }
         Spacer(minLength: 0)
         Menu {
-          Toggle("Compact list", isOn: $compact)
-          Button(dark ? "Mist" : "Midnight", systemImage: dark ? "sun.max" : "moon") {
-            dark.toggle()
-          }
           Button(
             manage ? "Done managing" : "Manage accounts",
             systemImage: manage ? "checkmark" : "pencil"
@@ -1260,33 +1284,52 @@ struct Codes: View {
             width: 44, height: 44
           ).contentShape(Rectangle())
         }.accessibilityLabel("More").accessibilityIdentifier("vaultMore")
-        Button {
-          edit = Entry()
-        } label: {
-          Image(systemName: "plus").font(.system(size: 22)).frame(width: 44, height: 44)
-            .foregroundStyle(
-              background
-            ).background(.tint, in: Circle())
-        }.accessibilityLabel("Add account")
-      }
-      HStack {
-        Image(systemName: "magnifyingglass").font(.system(size: 17)).foregroundStyle(.secondary)
-        TextField(
-          "Search accounts", text: $query,
-          prompt: Text(typeSize.isAccessibilitySize ? "Search" : "Search accounts").foregroundStyle(
-            Color.authSecondary(dark))
-        ).autocorrectionDisabled().textInputAutocapitalization(.never)
-        if !query.isEmpty {
-          Button("Clear", systemImage: "xmark.circle.fill") { query = "" }.labelStyle(.iconOnly)
-            .font(.system(size: 18)).frame(width: 44, height: 44)
+        if !firstUse {
+          Button {
+            edit = Entry()
+          } label: {
+            Image(systemName: "plus").font(.system(size: 22)).frame(width: 44, height: 44)
+              .foregroundStyle(
+                background
+              ).background(.tint, in: Circle())
+          }.accessibilityLabel("Add account")
         }
-      }.padding(.horizontal, 12).frame(minHeight: 44).background(
-        .secondary.opacity(0.11), in: RoundedRectangle(cornerRadius: 13))
-      if sizeClass != .regular {
+      }
+      if !firstUse {
+        HStack(spacing: 10) {
+          HStack {
+            Image(systemName: "magnifyingglass").font(.system(size: 17)).foregroundStyle(.secondary)
+            TextField(
+              "Search accounts", text: $query,
+              prompt: Text(typeSize.isAccessibilitySize ? "Search" : "Search accounts")
+                .foregroundStyle(
+                  Color.authSecondary(dark))
+            ).autocorrectionDisabled().textInputAutocapitalization(.never)
+            if !query.isEmpty {
+              Button("Clear", systemImage: "xmark.circle.fill") { query = "" }.labelStyle(.iconOnly)
+                .font(.system(size: 18)).frame(width: 44, height: 44)
+            }
+          }.padding(.horizontal, 12).frame(minHeight: 44).background(
+            .secondary.opacity(0.11), in: RoundedRectangle(cornerRadius: 13))
+          let action = compact ? "Use spacious spacing" : "Use compact spacing"
+          Button {
+            compact.toggle()
+          } label: {
+            SpacingArrows(outward: compact)
+              .stroke(style: StrokeStyle(lineWidth: 1.55, lineCap: .round, lineJoin: .round))
+              .frame(width: 20, height: 20).foregroundStyle(Color.authSecondary(dark))
+              .frame(width: 44, height: 44)
+              .overlay(RoundedRectangle(cornerRadius: 13).stroke(.secondary.opacity(0.35)))
+              .contentShape(Rectangle())
+          }.accessibilityLabel(Text(action)).accessibilityValue(compact ? "Compact" : "Spacious")
+            .help(action)
+        }
+      }
+      if sizeClass != .regular && !firstUse {
         HStack(spacing: 22) {
           filters
           Spacer()
-          if manage && typeSize < .xxLarge { Button("Done") { manage = false } }
+          if manage { Button("Done") { manage = false } }
         }.overlay(alignment: .bottom) { Divider() }
       }
       if model.holdUntil > Date() {
@@ -1333,7 +1376,7 @@ struct Codes: View {
                   Text(p.name).font(.headline).lineLimit(2).truncationMode(.middle).foregroundStyle(
                     .primary)
                   Text(profileStatus)
-                  .font(.subheadline).foregroundStyle(Color.authSecondary(dark))
+                    .font(.subheadline).foregroundStyle(Color.authSecondary(dark))
                 }
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.up.chevron.down").font(.footnote)
@@ -1370,10 +1413,6 @@ struct Codes: View {
               HStack {
                 if !model.demo { Button("Settings", systemImage: "gear") { settings = true } }
                 Spacer()
-                Button(dark ? "Use Mist" : "Use Midnight", systemImage: dark ? "sun.max" : "moon") {
-                  dark.toggle()
-                }
-                .labelStyle(.iconOnly).frame(width: 44, height: 44)
               }.padding(.horizontal, 22).padding(.bottom, 10)
             }
             .navigationSplitViewColumnWidth(min: 245, ideal: 270, max: 330)
@@ -1449,10 +1488,14 @@ struct Codes: View {
             ))
         }
       } else {
+        let issuers = Dictionary(grouping: model.entries) { $0.issuer.lowercased() }
         List(visible) { entry in
           HStack {
             CodeRow(
-              entry: entry, compact: compact, action: { model.copy(entry) },
+              entry: entry, compact: compact, showFavorite: !favorites, showCopy: !manage,
+              showAccount: !entry.account.isEmpty
+                || (issuers[entry.issuer.lowercased()]?.count ?? 0) > 1,
+              action: { model.copy(entry) },
               copied: model.copied == entry.id)
             if manage {
               Menu {
@@ -1510,8 +1553,8 @@ struct Codes: View {
       } message: {
         Text(
           (model.accessMessage.map { $0 + "\n\n" } ?? "")
-          + "Anyone who knows this device’s passcode can open this profile in Phooey Auth and AutoFill. You’ll still need your vault password for backups."
-          + (model.accessMessage == nil ? " Set up a recovery code in Account security." : "")
+            + "Anyone who knows this device’s passcode can open this profile in Phooey Auth and AutoFill. You’ll still need your vault password for backups."
+            + (model.accessMessage == nil ? " Set up a recovery code in Account security." : "")
         )
       }
       .onChange(of: model.offerAccess) { _, offered in
@@ -1612,7 +1655,7 @@ struct Codes: View {
               backupRequested = true
             }
           }
-        }.listRowBackground(Color.vaultPaper(dark ? .dark : .light))
+        }.listRowBackground(Color.vaultPaper(scheme))
         if p.cloudOwner == nil && !p.needsVerification {
           Section {
             Toggle(
@@ -1631,9 +1674,9 @@ struct Codes: View {
                 }))
           } footer: {
             Text(
-              "Show this profile when you return within five minutes on an unlocked device. Hide codes always closes it."
+              "Reopen for five minutes on an unlocked device. Hide codes ends this window."
             ).foregroundStyle(Color.authSecondary(dark))
-          }.listRowBackground(Color.vaultPaper(dark ? .dark : .light))
+          }.listRowBackground(Color.vaultPaper(scheme))
         }
         Section {
           if p.cloudOwner != nil && !p.needsVerification && !model.passwordVerified {
@@ -1667,11 +1710,11 @@ struct Codes: View {
           } else {
             Text(
               p.needsVerification
-                ? "Verify your identity each time you open this local profile. AutoFill always requires verification."
-                : "Hiding codes closes this profile. Anyone with this device unlocked can reopen it. AutoFill always requires verification."
+                ? "Verify your identity each time you open this profile."
+                : "Anyone with this device unlocked can reopen hidden codes."
             ).foregroundStyle(Color.authSecondary(dark))
           }
-        }.listRowBackground(Color.vaultPaper(dark ? .dark : .light))
+        }.listRowBackground(Color.vaultPaper(scheme))
         Section {
           Toggle(
             "Suggest codes",
@@ -1696,11 +1739,11 @@ struct Codes: View {
           Text(
             "Suggestions share approved domains and service, account and profile labels with iOS. Every fill requires verification."
           ).foregroundStyle(Color.authSecondary(dark))
-        }.listRowBackground(Color.vaultPaper(dark ? .dark : .light))
+        }.listRowBackground(Color.vaultPaper(scheme))
         Section {
           Button("Remove profile from device", role: .destructive) { deleting = true }
-        }.listRowBackground(Color.vaultPaper(dark ? .dark : .light))
-      }.scrollContentBackground(.hidden).background(Color.vaultCanvas(dark ? .dark : .light))
+        }.listRowBackground(Color.vaultPaper(scheme))
+      }.scrollContentBackground(.hidden).background(Color.vaultCanvas(scheme))
         .navigationTitle("Privacy and AutoFill").navigationBarTitleDisplayMode(.inline)
         .toolbar { Button("Done") { settings = false } }
         .confirmationDialog(
@@ -1738,7 +1781,7 @@ private struct ProfileChoice: View {
     if profile.cloudOwner == nil {
       return profile.needsVerification ? "On this device · Locked" : "On this device"
     }
-    return connected ? "Cloud vault" : "Cloud · Signed out"
+    return connected ? "Cloud vault" : "Signed out"
   }
   private var hint: String {
     if profile.newerVault != nil { return "Review unsynced edits" }
@@ -1788,7 +1831,9 @@ private struct ProfileChoice: View {
       )
       .overlay { RoundedRectangle(cornerRadius: 17).stroke(.secondary.opacity(0.14)) }
       .contentShape(Rectangle()).accessibilityElement(children: .ignore)
-      .accessibilityLabel(Text(verbatim: profile.name + ", " + status)).accessibilityHint(
+      .accessibilityLabel(
+        Text(verbatim: profile.name + (status == "Signed out" ? ", Cloud, " : ", ") + status)
+      ).accessibilityHint(
         Text(hint))
   }
 }
@@ -1818,15 +1863,8 @@ private struct LocalProfileForm: View {
       Form {
         Section {
           VStack(alignment: .leading, spacing: 12) {
-            Image(systemName: "iphone").font(.system(size: 24, weight: .medium)).foregroundStyle(
-              .tint
-            )
-            .frame(width: 52, height: 52).background(
-              .tint.opacity(0.11), in: RoundedRectangle(cornerRadius: 15)
-            ).accessibilityHidden(true)
-            Text("Only on this device").font(.title2.bold()).accessibilityAddTraits(.isHeader)
             Text(
-              "Your codes stay on this device. Anyone who can unlock it can see them unless you turn on extra verification."
+              "Anyone who can unlock this device can see your codes unless you require extra verification. Codes stay on this device."
             )
             .font(.subheadline).foregroundStyle(Color.authSecondary(scheme == .dark))
             .fixedSize(horizontal: false, vertical: true)
@@ -1889,8 +1927,9 @@ private struct SuggestionSettings: View {
         settingsFailed = false
         Task {
           defer { opening = false }
-          do { try await ASSettingsHelper.openCredentialProviderAppSettings() }
-          catch { settingsFailed = true }
+          do { try await ASSettingsHelper.openCredentialProviderAppSettings() } catch {
+            settingsFailed = true
+          }
         }
       }.disabled(opening)
       if settingsFailed {

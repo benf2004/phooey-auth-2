@@ -82,11 +82,11 @@ try {
       mimeType: name.endsWith('.json') ? 'application/json' : 'text/plain',
       buffer: Buffer.from(contents),
     })
-    await click('Review')
+    await click('Review import')
   }
   const paste = async (text) => {
     await web.fill('dialog [name=links]', text)
-    await click('Review')
+    await click('Review import')
   }
   const error = (text) => web.locator('#error').filter({ hasText: text }).waitFor()
   await web.click('#all')

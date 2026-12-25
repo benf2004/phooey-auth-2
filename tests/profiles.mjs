@@ -54,7 +54,11 @@ async function unlock(profile) {
   await p.waitForSelector('.row')
 }
 const forget = () =>
-  p.locator('.manage').filter({ hasText: a.email }).getByRole('button', { name: 'Forget' }).click()
+  p
+    .locator('.manage')
+    .filter({ hasText: a.email })
+    .getByRole('button', { name: /^Remove .* from this browser$/ })
+    .click()
 try {
   await p.goto('http://127.0.0.1:8796/sign-in', { waitUntil: 'domcontentloaded' })
   await create(a)
@@ -77,7 +81,7 @@ try {
   await unlock(a)
   await visible(a.name)
   await p.click('#cloudSettings')
-  await click('Sign out')
+  await click('Sign out of this browser')
   await p.waitForSelector('[name=email]')
   await p.context().setOffline(true)
   await unlock(a)
@@ -106,7 +110,7 @@ try {
   await p.click('.add')
   await click('Import file, QR image or links')
   await fill('links', bytes)
-  await click('Review')
+  await click('Review import')
   await fill('password', a.password)
   await click('Review accounts')
   await p.getByText('Added 0 accounts').waitFor()
@@ -124,7 +128,7 @@ try {
   await p
     .locator('dialog input[type=file]')
     .setInputFiles({ name: 'blank.png', mimeType: 'image/png', buffer: Buffer.from(blank, 'base64') })
-  await click('Review')
+  await click('Review import')
   await p.locator('#error').filter({ hasText: 'No readable' }).waitFor()
   await p.click('#close')
   assert.deepEqual(scripts, [])
@@ -145,7 +149,7 @@ try {
   await click('Cancel')
   await forget()
   await click('Remove from browser')
-  await p.getByRole('button', { name: a.email }).waitFor({ state: 'detached' })
+  await p.getByRole('button', { name: a.email, exact: true }).waitFor({ state: 'detached' })
   await click(b.email)
   await unlock(b)
   await visible(b.name)

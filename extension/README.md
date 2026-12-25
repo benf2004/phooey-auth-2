@@ -1,4 +1,4 @@
-# Phooey Auth browser extensions · 0.2.1
+# Phooey Auth browser extensions · 0.2.2
 
 Chrome and Firefox show codes from an unlocked Phooey Auth web tab in the same window. Sign in and manage accounts in the web app. Changes appear in the popup as soon as the selected tab has them. The popup has no password field, backup importer or independent lock timer.
 
@@ -13,7 +13,7 @@ Open Phooey Auth, unlock a profile and leave the tab open. Open the toolbar on t
 
 Select any row to copy fresh digits. On an exact approved HTTPS hostname, select **Fill** for a single code field or one group of boxes with one box per digit. The site can read those digits. Review before submitting. If the page changes or a field is ambiguous, use Copy. Clipboard contents can outlive an unlock.
 
-**Lock** locks the selected profile in the web app. Closing the popup clears the popup and leaves the existing web deadline running. Neither action prolongs a session. The browser extension keeps its theme preference. Web passwords, cookies, vault keys and setup keys stay in the app. The popup requests the selected vault’s display labels, periods, favorites, approved domains and fresh digits, and does the host comparison locally. It sends neither the destination URL nor the search query to the web app.
+**Lock web vault** locks the selected profile in the web app. Closing the popup clears the popup and leaves the existing web deadline running. Neither action prolongs a session. The browser extension keeps its theme preference. Web passwords, cookies, vault keys and setup keys stay in the app. The popup requests the selected vault’s display labels, periods, favorites, approved domains and fresh digits, and does the host comparison locally. It sends neither the destination URL nor the search query to the web app.
 
 Both packages use activeTab, storage and scripting with access to the single Auth host. Firefox also uses clipboardWrite. Only the app tab runs the adapter in the main world. The destination uses an isolated script, pinned to the foreground document. It receives digits only on an explicit Fill action. The logo renderer embeds a fixed public Brandfetch catalog independent of account names. Missing logos fall back to initials.
 

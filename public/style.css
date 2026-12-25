@@ -261,22 +261,16 @@ input::placeholder {
   color: var(--sub);
 }
 .density {
-  position: relative;
-  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
   color: var(--sub);
   height: 44px;
-  font-size: 15px;
-  font-weight: 570;
+  flex: 0 0 44px;
+  justify-content: center;
 }
-.density svg {
-  pointer-events: none;
-  position: absolute;
-}
-.density svg:first-child {
-  left: 8px;
-}
-.density svg:last-child {
-  right: 4px;
+.density:hover {
+  background: var(--wash);
+  color: var(--button);
 }
 select {
   appearance: none;
@@ -361,7 +355,7 @@ option {
   color: var(--sub);
   margin: 72px auto;
 }
-#empty button {
+#empty .link {
   color: var(--button);
   font-weight: 650;
   margin: 12px auto;
@@ -538,9 +532,6 @@ pre {
   }
   .tools {
     gap: 3px;
-  }
-  .density svg:first-child {
-    display: none;
   }
   select {
     font-size: 14px;
@@ -928,9 +919,6 @@ a {
 i {
   display: contents;
 }
-.density svg {
-  top: 12px;
-}
 .profile > i {
   display: block;
 }
@@ -958,9 +946,6 @@ i {
 }
 .profile {
   gap: 9px;
-}
-.density > svg:first-child {
-  left: 8px;
 }
 textarea {
   background: var(--canvas);
@@ -1070,9 +1055,7 @@ dialog .plain {
   margin-top: 12px;
   padding-top: 18px;
 }
-#demo {
-  width: 100%;
-}
+
 .try .gate-links {
   margin: 6px 0 -12px;
 }
@@ -1215,11 +1198,6 @@ dialog .plain {
   background: var(--wash);
   color: var(--button);
 }
-@media (hover: hover) and (pointer: fine) {
-  .entry-row:not(:hover):not(:focus-within) .row-actions[aria-expanded='false'] {
-    visibility: hidden;
-  }
-}
 .quick-actions {
   position: fixed;
   z-index: 20;
@@ -1323,4 +1301,151 @@ dialog .plain {
 }
 .recovery-offer .round {
   color: var(--sub);
+}
+
+.panel.first-use .tools,
+.first-use .count,
+.count:empty {
+  display: none;
+}
+#empty {
+  overflow-wrap: anywhere;
+}
+.first-use #empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.first-use #empty .add {
+  margin: 12px auto 0;
+  height: 44px;
+  font-size: 15px;
+}
+.readout .copy-cue {
+  grid-area: 1/2;
+  margin-left: 8px;
+  color: var(--sub);
+}
+.row.success .copy-cue {
+  visibility: hidden;
+}
+.manage .trash {
+  color: var(--sub);
+}
+.recovery-group {
+  border-block: 1px solid var(--line);
+  padding-block: 14px;
+}
+.camera:not([hidden]),
+.sources:not([hidden]) {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.sources .plain {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+}
+.camera video {
+  width: 100%;
+  max-height: 46vh;
+  border-radius: 14px;
+  background: #10141e;
+  object-fit: contain;
+}
+.camera p {
+  margin: 6px 0;
+}
+.camera button {
+  margin-top: 10px;
+}
+.camera small,
+.fields label small {
+  font-weight: 400;
+  line-height: 1.4;
+}
+.fields[hidden],
+.sources[hidden] {
+  display: none;
+}
+@media (max-width: 820px) {
+  .panel:not(.first-use) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    column-gap: 8px;
+    align-items: center;
+  }
+  .panel:not(.first-use) > * {
+    grid-column: 1/-1;
+  }
+  .panel:not(.first-use) .bar {
+    display: contents;
+  }
+  .panel:not(.first-use) .tools {
+    grid-area: 1/1;
+    gap: 8px;
+  }
+  .panel:not(.first-use) .add {
+    grid-area: 1/2;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin: 0 0 12px;
+    padding: 0;
+  }
+  .bar .add span {
+    display: none;
+  }
+  .count {
+    grid-column: 1/-1;
+    margin: 0 0 10px;
+    font-size: 14px;
+  }
+  .first-use .bar {
+    display: none;
+  }
+}
+@media (max-width: 440px) {
+  .compact .panel .entry-row .row {
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+  }
+  .compact .panel .identity {
+    grid-column: 2/4;
+  }
+  .compact .panel .readout {
+    grid-column: 2;
+  }
+}
+@media (max-width: 360px) {
+  .panel .row .code {
+    font-size: 21px;
+  }
+  .compact .panel .row .code {
+    font-size: 18px;
+  }
+  .panel .row .copy-cue {
+    margin-left: 4px;
+    width: 14px;
+  }
+  .panel .search {
+    padding-inline: 9px;
+    gap: 6px;
+  }
+  .panel .search input {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .manage:has(.trash) {
+    gap: 0;
+  }
+  .manage:has(.trash) small {
+    font-size: 12px;
+  }
 }

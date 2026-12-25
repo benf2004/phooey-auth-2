@@ -39,20 +39,23 @@
           <circle cx="12" cy="12" r="4" />
           <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
         </svg></button
-      ><button id="lock" class="plain" hidden>Lock</button>
+      ><button id="lock" class="plain" hidden>Lock web vault</button>
     </header>
     <section id="access">
-      <h2 id="title">Finding your vault…</h2>
+      <div id="announcement" role="status"><h2 id="title">Finding your vault…</h2></div>
       <p class="muted" id="guide"></p>
       <div id="choices"></div>
-      <button class="primary" hidden id="open">Open Phooey Auth ↗</button>
+      <button class="primary" hidden id="open">Open web app</button>
       <button class="link" hidden id="retry">Try again</button>
     </section>
+    <div id="results" class="sr" role="status"></div>
     <div id="feedback" class="sr" role="status"></div>
     <p id="error" class="err" role="alert"></p>
     <div id="codes" hidden>
-      <div id="profile"><button class="link" id="choose"></button><span id="stamp"></span></div>
-      <p id="site"></p>
+      <div id="profile">
+        <button class="link" id="choose" aria-describedby="stamp"></button><span id="stamp"></span>
+      </div>
+      <p id="site" role="status"></p>
       <div class="tools">
         <label class="search"
           ><svg
@@ -94,7 +97,7 @@
       </div>
       <div id="rows"></div>
       <footer>
-        <button class="link" id="manage">Open web app ↗</button>
+        <button class="link" id="manage"></button>
         <span class="muted">Locks with your vault</span>
       </footer>
     </div>

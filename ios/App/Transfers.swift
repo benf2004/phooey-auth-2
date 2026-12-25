@@ -170,7 +170,7 @@ struct Transfers: View {
       Text(
         model.active == nil
           ? "Choose a Phooey backup to restore a separate local profile. A recovery code restores access to the current cloud vault."
-          : "Encrypted backups open as separate profiles. For .otp or .txt files, use one TOTP link per line. Review all accounts, including any marked as deleted.\n\nReplace the sample service, account and setup key in the template. Keep the completed file private."
+          : "Backups open as separate profiles. To add accounts here, paste one TOTP link per line or use an .otp or .txt file. Review all accounts, including any marked as deleted.\n\nReplace the sample service, account and setup key in the template. Keep the completed file private."
       ).foregroundStyle(detail)
     }.listRowBackground(paper)
   }

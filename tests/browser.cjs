@@ -68,7 +68,8 @@ const pw = require('playwright'),
     assert.equal(await p.locator('.row').count(), 2)
     await p.click('#all')
     await p.setViewportSize({ width: 390, height: 844 })
-    await p.selectOption('.density select', 'Spacious')
+    if (await p.locator('body.compact').count()) await p.click('.density')
+    assert.equal(await p.getAttribute('.density', 'aria-label'), 'Use compact spacing')
 
     await p.evaluate(() =>
       Object.defineProperty(navigator, 'clipboard', {

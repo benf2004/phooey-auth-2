@@ -87,7 +87,6 @@ struct CloudSignIn: View {
   @State var code = ""
   @State var recovery = ""
   @State var awaitingDelivery = false
-  @State var emailConfirmed = false
   @State var useRecovery = false
   @State var pendingReset = ResetJournal.pending
   @State var ticket: CloudResponse?
@@ -150,7 +149,6 @@ struct CloudSignIn: View {
         {
           try record.clear()
           mode = local == nil ? "Sign in" : "Sign in to sync"
-          emailConfirmed = true
           email = record.email
           useRecovery = false
           change = nil
@@ -171,8 +169,9 @@ struct CloudSignIn: View {
         guard token == model.generation else { return }
         try model.accept(updated)
         try? record.clear()
-        model.offerDeviceAccess(after: "Password changed. Create a new recovery code in Account security.")
-        dismiss()
+        model.offerDeviceAccess(
+          after: "Password changed. Create a new recovery code in Account security.")
+        finishEntry()
       } catch {
         if cancel {
           result = ""
@@ -183,7 +182,198 @@ struct CloudSignIn: View {
       }
     }
   }
-  var body: some View {
+  @Environment(\.scenePhase) private var scene
+  @State private var leaveSetup = false
+  @FocusState private var nextField: String?
+  private var dark: Bool { scheme == .dark }
+  private var registering: Bool { mode != "Sign in" }
+  private var waiting: Bool { mode == "Verify email" }
+  private var newPass: Bool { mode == "Set password" }
+  private var hasProgress: Bool { waiting || newPass }
+  private var ink: Color { dark ? Color.white : Color(red: 0.14, green: 0.20, blue: 0.29) }
+  @ViewBuilder func input<Content: View>(
+    _ title: String, _ icon: String, @ViewBuilder field: () -> Content
+  ) -> some View {
+    VStack(alignment: .leading, spacing: 8) {
+      Text(title).accessibilityHidden(true).font(.subheadline.weight(.semibold)).foregroundStyle(
+        ink)
+      HStack(spacing: 12) {
+        Image(systemName: icon).frame(width: 22).foregroundStyle(Color.authSecondary(dark))
+          .accessibilityHidden(true)
+        field().accessibilityLabel(Text(title)).accessibilityIdentifier(title)
+      }.padding(.horizontal, 16).frame(minHeight: 54).background(
+        Color.vaultPaper(scheme), in: RoundedRectangle(cornerRadius: 14)
+      ).overlay(RoundedRectangle(cornerRadius: 14).stroke(.tint.opacity(0.32)))
+    }.padding(.top, 20)
+  }
+  var entry: some View {
+    ScrollView {
+      VStack(alignment: .leading, spacing: 0) {
+        HStack(spacing: 6) {
+          Image("Mark").resizable().scaledToFit().frame(width: 98)
+          Text("auth").font(.system(size: 26, weight: .black, design: .rounded)).foregroundStyle(
+            .tint)
+        }.accessibilityElement(children: .ignore).accessibilityLabel("Phooey Auth")
+          .padding(.top, 23).padding(.bottom, 30)
+        let heading = Text(mode).font(.system(.largeTitle, design: .rounded, weight: .bold))
+          .foregroundStyle(ink).accessibilityAddTraits(.isHeader)
+        let back = Button(hasProgress ? "Leave setup" : "Back") {
+          if hasProgress { leaveSetup = true } else { finishEntry() }
+        }.frame(minHeight: 44)
+        ViewThatFits(in: .horizontal) {
+          HStack(alignment: .firstTextBaseline, spacing: 14) {
+            heading.fixedSize()
+            Spacer(minLength: 0)
+            back.fixedSize()
+          }
+          VStack(alignment: .leading) {
+            back
+            heading
+          }
+        }
+        if waiting || newPass {
+          Text(newPass ? "Email verified" : "We sent a six-digit code to").foregroundStyle(
+            Color.authSecondary(dark)
+          ).padding(.top, 12)
+          Text(verbatim: email).font(.body.weight(.semibold)).foregroundStyle(ink).padding(.top, 3)
+        } else {
+          if registering {
+            Text("We’ll send a code to verify your email.").foregroundStyle(
+              Color.authSecondary(dark)
+            ).padding(.top, 8)
+          }
+          #if DEBUG && targetEnvironment(simulator)
+            Text("Local preview. Use an address ending in @example.test.").font(.footnote)
+              .foregroundStyle(.secondary).padding(.top, 8)
+          #endif
+          input("Email", "envelope") {
+            TextField(
+              "Email", text: $email,
+              prompt: Text(verbatim: "name@example.com").foregroundStyle(Color.authSecondary(dark))
+            ).textContentType(.username).keyboardType(.emailAddress).autocorrectionDisabled()
+              .textInputAutocapitalization(.never).submitLabel(registering ? .send : .next).onSubmit
+            { if registering { run(device: false) } else { nextField = "password" } }
+          }
+        }
+        if waiting {
+          input("Six-digit code", "number") {
+            TextField(
+              "Six-digit code", text: $code,
+              prompt: Text("6 digits").foregroundStyle(Color.authSecondary(dark))
+            ).textContentType(.oneTimeCode).keyboardType(.numberPad).monospacedDigit()
+          }
+          Text("Use the latest code. It expires in 10 minutes.").font(.subheadline).foregroundStyle(
+            Color.authSecondary(dark)
+          ).padding(.top, 10)
+        } else if !registering || newPass {
+          input(newPass ? "New password" : "Password", "lock") {
+            SecureField(
+              newPass ? "New password" : "Password", text: $password,
+              prompt: Text(newPass ? "At least 15 characters" : "Enter your password")
+                .foregroundStyle(Color.authSecondary(dark))
+            ).textContentType(newPass ? .newPassword : .password).focused(
+              $nextField, equals: "password"
+            ).submitLabel(newPass ? .next : .go).onSubmit {
+              if newPass { nextField = "confirm" } else { run(device: false) }
+            }
+          }
+          if newPass {
+            input("Confirm password", "lock") {
+              SecureField(
+                "Confirm password", text: $confirm,
+                prompt: Text("Re-enter your password").foregroundStyle(Color.authSecondary(dark))
+              ).textContentType(.newPassword).focused($nextField, equals: "confirm").submitLabel(
+                .go
+              ).onSubmit { run(device: false) }
+            }
+            Text("Use at least 15 characters. Save a recovery code after signing in.").font(
+              .subheadline
+            ).foregroundStyle(Color.authSecondary(dark)).padding(.top, 10)
+          }
+        }
+        if !status.isEmpty {
+          Text(status).foregroundStyle(awaitingDelivery ? Color.secondary : Color.red).padding(
+            .top, 14)
+        }
+        if working { ProgressView().frame(maxWidth: .infinity).padding(.top, 12) }
+        Button {
+          nextField = nil
+          run(device: false)
+        } label: {
+          Text(
+            waiting
+              ? "Verify email" : newPass ? "Set password" : registering ? "Send code" : "Sign in"
+          ).font(.headline).frame(maxWidth: .infinity, minHeight: 54).foregroundStyle(
+            Color.vaultCanvas(scheme)
+          ).background(.tint, in: RoundedRectangle(cornerRadius: 16))
+        }.padding(.top, 24)
+        if waiting {
+          #if DEBUG && targetEnvironment(simulator)
+            if let pin = ticket?.testCode { Text("Local test code " + pin) }
+          #endif
+          Button("Send another code") {
+            code = ""
+            run(device: false, resend: true)
+          }.frame(maxWidth: .infinity, minHeight: 46).padding(.top, 9)
+          Button("Change email") {
+            ticket = nil
+            mode = "Create account"
+            code = ""
+            status = ""
+          }.frame(maxWidth: .infinity, minHeight: 46)
+        } else if !registering {
+          Button {
+            useRecovery = true
+            mode = "Recover account"
+            status = ""
+            password = ""
+          } label: {
+            Label("Use recovery code", systemImage: "key").font(.body.weight(.medium)).frame(
+              maxWidth: .infinity, minHeight: 48)
+          }.padding(.top, 12)
+        }
+      }.disabled(working).frame(maxWidth: 440).padding(.horizontal, 26).padding(.vertical, 16)
+        .frame(maxWidth: .infinity)
+    }.background(Color.vaultCanvas(scheme).ignoresSafeArea()).scrollDismissesKeyboard(
+      .interactively
+    )
+    .onChange(of: scene) { _, v in
+      if v == .background {
+        password = ""
+        confirm = ""
+        code = ""
+        recovery = ""
+        nextField = nil
+      }
+    }
+    .alert("Leave account setup?", isPresented: $leaveSetup) {
+      Button("Keep setting up", role: .cancel) {}
+      Button("Leave setup", role: .destructive) { finishEntry() }
+    } message: {
+      Text("You’ll need to request a new email code if you start again.")
+    }
+  }
+  var onExit: (() -> Void)? = nil
+  private func finishEntry() {
+    if let onExit { onExit() } else { dismiss() }
+  }
+  @ViewBuilder var body: some View {
+    if change == nil && local == nil && repaired == nil && !useRecovery
+      && mode != "Recover account"
+    {
+      entry
+    } else {
+      accountAccess.onChange(of: scene) { _, value in
+        if value == .background {
+          password = ""
+          confirm = ""
+          recovery = ""
+          code = ""
+        }
+      }
+    }
+  }
+  var accountAccess: some View {
     NavigationStack {
       Form {
         Group {
@@ -233,61 +423,26 @@ struct CloudSignIn: View {
                 Section {
                   RecoveryInput(model: model, value: $recovery, title: "Recovery code")
                 } footer: {
-                  Text("Resetting your password uses this code once and signs out your other devices.")
+                  Text(
+                    "Resetting your password uses this code once and signs out your other devices."
+                  )
                 }
-              }
-            } else if mode == "Set password" {
-              Section { Label(email, systemImage: "checkmark.circle").foregroundStyle(.secondary) }
-            } else {
-              Section {
-                TextField("Email", text: $email).textContentType(.username).keyboardType(
-                  .emailAddress
-                )
-                .autocorrectionDisabled().textInputAutocapitalization(.never).disabled(ticket != nil)
-              } footer: {
-                #if DEBUG && targetEnvironment(simulator)
-                  Text("Local preview. Use an address ending in @example.test.")
-                #endif
               }
             }
-            if mode == "Verify email" {
-              Section {
-                TextField("Six-digit code", text: $code).textContentType(.oneTimeCode).keyboardType(
-                  .numberPad)
-                if let pin = ticket?.testCode { Text("Local test code " + pin) }
-                Button("Send another code") {
-                  code = ""
-                  mode = "Create account"
-                  ticket = nil
-                  run(device: false)
-                }
-                Button("Change email") {
-                  ticket = nil
-                  mode = "Create account"
-                  status = ""
-                  code = ""
-                }
-              } footer: {
-                Text("Use the most recent code. It expires in 10 minutes.")
+            Section {
+              if isNew {
+                SecureField("New password", text: $password)
+                  .textContentType(.newPassword)
+                SecureField("Confirm password", text: $confirm)
+                  .textContentType(.newPassword)
+                  .submitLabel(.go).onSubmit { run(device: false) }
+              } else {
+                SecureField("Password", text: $password).textContentType(.password)
+                  .submitLabel(.go).onSubmit { run(device: false) }
               }
-            } else if mode == "Sign in" && !emailConfirmed {
-              Text("Continue to enter your password.")
-            } else if mode != "Create account" {
-              Section {
-                if isNew {
-                  SecureField("New password", text: $password)
-                    .textContentType(.newPassword)
-                  SecureField("Confirm password", text: $confirm)
-                    .textContentType(.newPassword)
-                    .submitLabel(.go).onSubmit { run(device: false) }
-                } else {
-                  SecureField("Password", text: $password).textContentType(.password)
-                    .submitLabel(.go).onSubmit { run(device: false) }
-                }
-              } footer: {
-                if isNew {
-                  Text("Use at least 15 characters. Save a recovery code after signing in.")
-                }
+            } footer: {
+              if isNew {
+                Text("Use at least 15 characters. Save a recovery code after signing in.")
               }
             }
             if !status.isEmpty {
@@ -296,12 +451,7 @@ struct CloudSignIn: View {
             if working {
               ProgressView()
             } else {
-              Button(
-                mode == "Unlock"
-                  ? "Unlock with password"
-                  : mode == "Create account"
-                    ? "Send code" : mode == "Sign in" && !emailConfirmed ? "Continue" : mode
-              ) { run(device: false) }
+              Button(mode == "Unlock" ? "Unlock with password" : mode) { run(device: false) }
             }
             if let local, !useRecovery,
               !model.hasSession(local) || mode == "Sign in to sync" || !status.isEmpty
@@ -337,12 +487,12 @@ struct CloudSignIn: View {
             } catch { status = error.localizedDescription }
           }
         }
-        .toolbar { Button("Cancel") { dismiss() }.disabled(working) }
-        .interactiveDismissDisabled(working)
+        .toolbar { Button("Cancel") { finishEntry() }.disabled(working) }
+        .interactiveDismissDisabled()
     }
   }
   var isNew: Bool { mode == "Set password" || mode == "Recover account" }
-  func run(device: Bool) {
+  func run(device: Bool, resend: Bool = false) {
     guard !working else { return }
     let token = model.generation
     status = ""
@@ -369,10 +519,6 @@ struct CloudSignIn: View {
           else { throw VaultFailure("Enter a valid email address.") }
           email = address
         }
-        if mode == "Sign in" && !emailConfirmed {
-          emailConfirmed = true
-          return
-        }
         if mode == "Sign in" || mode == "Unlock" || mode == "Sign in to sync",
           let saved = try ResetJournal.read(
             passwordFor: useRecovery ? address : local?.name ?? address)
@@ -386,11 +532,12 @@ struct CloudSignIn: View {
           let entered = password
           password = ""
           try await model.unlockCloud(local, password: device ? nil : entered)
-          dismiss()
+          finishEntry()
           return
         }
+        if mode == "Sign in" && password.isEmpty { throw VaultFailure("Enter your password.") }
         let cloud: CloudClient
-        switch mode {
+        switch resend ? "Create account" : mode {
         case "Create account":
           ticket = try await CloudClient.call(.sendVerification, ["email": address])
           mode = "Verify email"
@@ -405,7 +552,7 @@ struct CloudSignIn: View {
           code = ""
           if verified?.existing == true {
             ticket = nil
-            emailConfirmed = true
+            status = "This email already has an account. Sign in with your password."
             mode = "Sign in"
           } else {
             mode = "Set password"
@@ -424,11 +571,13 @@ struct CloudSignIn: View {
         try model.accept(cloud)
         if mode == "Recover account" {
           recovery = ""
-          model.offerDeviceAccess(after: "Recovery complete. Your code was used. Create a replacement in Account security.")
+          model.offerDeviceAccess(
+            after:
+              "Recovery complete. Your code was used. Create a replacement in Account security.")
         } else {
           model.offerAccess = model.active?.needsVerification == false
         }
-        dismiss()
+        finishEntry()
       } catch let retry as DeviceRetry {
         guard token == model.generation else { return }
         model.load()

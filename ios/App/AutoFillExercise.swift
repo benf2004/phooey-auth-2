@@ -226,7 +226,6 @@
       Group {
         if let session {
           AutoFillSheet(session: session)
-            .preferredColorScheme(CommandLine.arguments.contains("-test-midnight") ? .dark : .light)
         } else {
           Text(status)
         }

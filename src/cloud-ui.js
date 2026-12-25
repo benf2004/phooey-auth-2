@@ -100,6 +100,7 @@ export function cloudUI(ui) {
     return form
   }
   function gate(title) {
+    $('.try').hidden = title === 'Recover account'
     $('#headline').textContent = title
     $('#failure').textContent = ''
     const target = $('#access')
@@ -171,7 +172,7 @@ export function cloudUI(ui) {
       const row = el('div', 'manage profile-choice')
       const open = button('profile-open', '', () => signIn(email))
       const label = el('span', '', email)
-      label.append(el('small', '', 'Cloud · Locked'))
+      label.append(el('small', '', 'Locked'))
       open.append(icon('cloud'), label)
       open.setAttribute('aria-label', email)
       open.setAttribute('aria-description', 'Cloud profile. Sign in to open.')
@@ -208,9 +209,8 @@ export function cloudUI(ui) {
         )
       })
       remove.append(icon('trash', 17))
-      remove.setAttribute('aria-label', 'Forget')
-      remove.setAttribute('aria-description', 'Remove ' + email + ' from this browser')
-      remove.title = 'Forget ' + email + ' on this browser'
+      remove.title = 'Remove ' + email + ' from this browser'
+      remove.setAttribute('aria-label', remove.title)
       row.append(open, remove)
       t.append(row)
     }
@@ -1226,9 +1226,11 @@ export function cloudUI(ui) {
     )
     if (!s.pending && !(s.holdUntil > Date.now())) {
       const status = el('p', 'muted', 'Checking recovery…')
-      list.append(status)
+      const recovery = el('section', 'fields recovery-group')
+      list.append(recovery)
+      recovery.append(status)
       void checkRecovery(s, status)
-      list.append(
+      recovery.append(
         button('plain', 'Set up recovery code', async (event) => {
           const control = event.currentTarget
           if (control.disabled || !list.isConnected) return
@@ -1244,6 +1246,8 @@ export function cloudUI(ui) {
           }
         }),
         button('plain', 'Activate a saved code', () => savedActivation(s)),
+      )
+      list.append(
         button('plain', 'Change password', () => {
           modal('Change password')
           content.append(
@@ -1356,7 +1360,7 @@ export function cloudUI(ui) {
           if (live(s) && dialog.open && list.isConnected) $('#error').textContent = e.message
         }
       }),
-      button('plain', 'Sign out', () => {
+      button('link', 'Sign out of this browser', () => {
         if (active() !== s) return
         s.signedOut = true
         const result = signOut(c)

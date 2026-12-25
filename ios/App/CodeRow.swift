@@ -3,6 +3,9 @@ import SwiftUI
 struct CodeRow: View {
   let entry: Entry
   let compact: Bool
+  let showFavorite: Bool
+  let showCopy: Bool
+  let showAccount: Bool
   let action: () -> Void
   let copied: Bool
   @EnvironmentObject var logos: Logos
@@ -23,12 +26,14 @@ struct CodeRow: View {
     VStack(alignment: .leading, spacing: 2) {
       HStack(spacing: 5) {
         Text(entry.issuer).font(.headline)
-        if entry.favorite {
+        if showFavorite && entry.favorite {
           Image(systemName: "star.fill").font(.caption2).foregroundStyle(
             scheme == .dark ? Color.yellow : Color(red: 0.60, green: 0.38, blue: 0.05))
         }
       }
-      Text(entry.label).font(.subheadline).foregroundStyle(Color.authSecondary(scheme == .dark))
+      if showAccount {
+        Text(entry.label).font(.subheadline).foregroundStyle(Color.authSecondary(scheme == .dark))
+      }
     }
   }
   func digits(_ code: String, _ seconds: Int, _ tight: Bool) -> some View {
@@ -51,6 +56,12 @@ struct CodeRow: View {
           }
         }
         .animation(reduce ? nil : .easeOut(duration: 0.14), value: copied)
+      if showCopy && !size.isAccessibilitySize {
+        Image(systemName: "doc.on.doc").font(.footnote).foregroundStyle(
+          Color.authSecondary(scheme == .dark)
+        )
+        .opacity(copied ? 0 : 1).accessibilityHidden(true)
+      }
       if !tight && !vertical { Spacer(minLength: 0) }
       Text("\(seconds)s").font(.footnote).monospacedDigit().lineLimit(1).fixedSize()
         .foregroundStyle(
@@ -99,5 +110,27 @@ struct CodeRow: View {
 extension Color {
   static func authSecondary(_ dark: Bool) -> Color {
     dark ? Color(red: 0.73, green: 0.77, blue: 0.87) : Color(red: 0.325, green: 0.38, blue: 0.45)
+  }
+}
+
+struct SpacingArrows: Shape {
+  let outward: Bool
+  func path(in rect: CGRect) -> Path {
+    var path = Path()
+    for x in [-1.0, 1.0] {
+      for y in [-1.0, 1.0] {
+        func point(_ u: Double, _ v: Double) -> CGPoint {
+          CGPoint(x: rect.midX + x * u * rect.width / 20, y: rect.midY + y * v * rect.height / 20)
+        }
+        let tip = outward ? 8.0 : 3.0
+        let wing = outward ? 3.6 : 7.4
+        path.move(to: point(3, 3))
+        path.addLine(to: point(8, 8))
+        path.move(to: point(wing, tip))
+        path.addLine(to: point(tip, tip))
+        path.addLine(to: point(tip, wing))
+      }
+    }
+    return path
   }
 }

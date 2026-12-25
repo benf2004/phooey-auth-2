@@ -41,10 +41,11 @@ header .brand img {
 #profile .link {
   padding: 0;
   min-height: 32px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   text-align: left;
   max-width: 260px;
   font-size: 14px;
@@ -136,7 +137,7 @@ article {
   min-width: 0;
   min-height: 0;
   padding: 5px 2px;
-  grid-template-columns: 34px minmax(0, 1fr) auto;
+  grid-template-columns: 34px auto minmax(0, 1fr) auto;
   column-gap: 10px;
   row-gap: 0;
   border-radius: 9px;
@@ -182,7 +183,7 @@ article {
   font-size: 16px;
 }
 .row .seconds {
-  grid-column: 3;
+  grid-column: 4;
   grid-row: 3;
   width: auto;
   font-size: 13px;
@@ -215,4 +216,58 @@ footer .link {
 article .primary {
   flex: none;
   white-space: nowrap;
+}
+
+#choose::after {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  transform: translateY(-2px) rotate(45deg);
+  border: solid currentColor;
+  border-width: 0 1.6px 1.6px 0;
+}
+#choices small {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 3px;
+}
+.row .copy-cue {
+  grid-area: 3/3;
+  display: flex;
+  color: var(--sub);
+}
+.row.success :is(.code, .copy-cue) {
+  visibility: hidden;
+  display: flex;
+}
+#rows .other {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--paper);
+  padding: 8px 0;
+  margin: 0;
+}
+#codes:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  max-height: 510px;
+}
+#rows {
+  min-height: 110px;
+}
+#site {
+  line-height: 1.35;
+}
+#lock {
+  padding-inline: 10px;
+  font-size: 13px;
+}
+
+#open svg,
+#manage svg {
+  margin-inline-start: 5px;
+  vertical-align: -2px;
 }

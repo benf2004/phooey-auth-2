@@ -50,19 +50,26 @@ async function inspectSite() {
 }
 function showSite(tab) {
   site = tab
-  $('#site').textContent = !site.host
-    ? 'Open an HTTPS page to use Fill.'
-    : site.pinned
-      ? site.host
-      : site.host + ' · Fill unavailable. Copy a code instead.'
+}
+function describeSite() {
+  if (site.changed) return 'Page changed. Refresh to check this site or copy a code.'
+  if (!site.host) return 'Copy only. Open an HTTPS page to use Fill.'
+  if (site.failed) return 'Copy only · ' + site.host
+  if (!site.pinned) return site.host + ' · Fill unavailable. Copy a code instead.'
+  if (!entries.length) return site.host
+  if (entries.some((e) => e.domains.includes(site.host)))
+    return 'Approved for ' + site.host + ' · Fill where shown'
+  return 'No codes approved for ' + site.host + '. Select a code to copy.'
 }
 // In older browsers a history update may only be reported to the popup.
 // Once the tab moves, require an explicit refresh before displaying Fill again.
 api.tabs.onUpdated.addListener((id, change) => {
   if (!site.pinned || id !== site.id || (change.url === undefined && change.status !== 'loading')) return
-  site = {}
-  $('#site').textContent = 'Page changed. Refresh to check this site or use Copy.'
+  site = { changed: true }
+  setError('')
+  const inList = $('#rows').contains(document.activeElement)
   if (entries) render()
+  if (inList) $('#refresh').focus()
 })
 function setError(s) {
   $('#error').textContent = s
@@ -127,11 +134,10 @@ async function fill(e) {
     window.close()
   } catch {
     if (epoch === gen && site === pin) {
-      site = { ...pin, pinned: null }
-      setError(
-        'The page changed or no single field was available. Copy the code or refresh to try again.',
-      )
+      site = { ...pin, pinned: null, failed: true }
+      setError('The page changed or there’s no single code field. Copy a code or refresh to try again.')
       if (entries) render()
+      $('#refresh').focus()
     }
   } finally {
     filling = false
@@ -163,7 +169,7 @@ async function copyRow(b, e) {
     setError('')
     copyTimer = setTimeout(resetCopy, 1200)
   } catch {
-    if (active()) setError('Couldn’t copy. Allow clipboard access and try again.')
+    if (active()) setError('Copy failed. Allow clipboard access and try again.')
   }
 }
 function render() {
@@ -175,15 +181,30 @@ function render() {
   const visible = entries.filter((e) =>
     (e.issuer + ' ' + e.account).toLowerCase().includes(filter.value.toLowerCase()),
   )
-  if (!entries.length) list.append(element('p', '', 'No codes yet. Add an account in the web app.'))
-  else if (!visible.length) list.append(element('p', '', 'No matches.'))
-  const anyMatch = visible.some((e) => e.domains.includes(site.host))
+  const description = describeSite()
+  if ($('#site').textContent !== description) $('#site').textContent = description
+  $('#results').textContent = filter.value
+    ? visible.length + (visible.length === 1 ? ' match' : ' matches')
+    : ''
+  const destination = entries.length ? 'Go to web app' : 'Add accounts in web app'
+  if ($('#manage').textContent !== destination) webLink($('#manage'), destination, true)
+  filter.disabled = !entries.length
+  if (!entries.length) list.append(element('p', '', 'No codes yet.'))
+  else if (!visible.length) {
+    const clear = element('button', 'link', 'Clear search')
+    clear.onclick = () => {
+      filter.value = ''
+      render()
+      filter.focus()
+    }
+    list.append(element('p', '', 'No matches for “' + filter.value + '”'), clear)
+  }
+  const approved = (e) => Boolean(site.pinned && e.domains.includes(site.host))
+  const anyApproved = site.pinned && entries.some(approved)
   for (const match of [true, false]) {
-    const group = visible.filter((e) => e.domains.includes(site.host) === match)
+    const group = visible.filter((e) => approved(e) === match)
     if (!group.length) continue
-    list.append(
-      element('p', '', match ? 'Approved for this site' : anyMatch ? 'Other codes' : 'All codes'),
-    )
+    if (!match && anyApproved) list.append(element('p', 'other', 'Other codes · Copy only'))
     for (const e of group) {
       const a = element('article', '', ''),
         b = element('button', 'row', ''),
@@ -196,11 +217,15 @@ function render() {
       initial.setAttribute('aria-hidden', 'true')
       b.setAttribute('aria-label', 'Copy code for ' + e.issuer + (e.account ? ', ' + e.account : ''))
       b.title = 'Copy code'
+      const cue = element('span', 'copy-cue', '')
+      cue.innerHTML =
+        '<svg width="15" height="15" aria-hidden="true" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" fill="none" stroke-linecap="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg>'
       b.append(
         initial,
         name,
         element('span', 'email', e.account || 'Personal account'),
         code,
+        cue,
         element('span', 'confirm', '✓ Copied'),
         seconds,
       )
@@ -214,7 +239,10 @@ function render() {
       a.append(b)
       if (match && site.pinned) {
         const go = element('button', 'primary', 'Fill')
-        go.setAttribute('aria-label', 'Fill ' + e.issuer + (e.account ? ', ' + e.account : ''))
+        go.setAttribute(
+          'aria-label',
+          'Fill ' + e.issuer + (e.account ? ', ' + e.account : '') + ' on ' + site.host,
+        )
         go.onclick = () => fill(e)
         a.append(go)
       }
@@ -264,6 +292,20 @@ async function ask(tab, op, more = {}) {
     clearTimeout(timer)
   }
 }
+function webLink(button, label, existing) {
+  button.textContent = label
+  button.insertAdjacentHTML(
+    'beforeend',
+    '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6L9 15M10 5H5v14h14v-5"/></svg>',
+  )
+  button.setAttribute(
+    'aria-description',
+    existing
+      ? 'Switch to the Phooey Auth tab in this window.'
+      : 'Open Phooey Auth in this window, in a new tab if needed.',
+  )
+}
+let requireChoice = false
 function clear() {
   gen++
   source = entries = null
@@ -273,18 +315,25 @@ function clear() {
   filter.value = ''
   $('#rows').replaceChildren()
   $('#choices').replaceChildren()
+  $('#open').className = 'primary'
+  $('#retry').textContent = 'Try again'
+  $('#site').textContent = $('#results').textContent = ''
+  $('#choose').removeAttribute('aria-label')
+  $('#choose').removeAttribute('title')
+  $('#announcement').setAttribute('role', 'status')
   $('#choose').textContent = $('#stamp').textContent = ''
   $('#codes').hidden = $('#lock').hidden = true
   $('#access').hidden = false
   $('#open').hidden = $('#retry').hidden = true
   setError('')
 }
-function promptApp(title, guide, tab) {
+function promptApp(title, guide, tab, alert = false) {
   clear()
+  if (alert) $('#announcement').setAttribute('role', 'alert')
   $('#title').textContent = title
   $('#guide').textContent = guide
   $('#open').hidden = $('#retry').hidden = false
-  $('#open').textContent = tab ? 'Go to Phooey Auth ↗' : 'Open Phooey Auth ↗'
+  webLink($('#open'), tab ? 'Go to web app' : 'Open web app', Boolean(tab))
   $('#open').onclick = () => go(tab)
 }
 async function go(tab) {
@@ -299,9 +348,10 @@ async function go(tab) {
   }
 }
 function lost() {
+  requireChoice = true
   promptApp(
     'Reconnect your vault',
-    'The web app closed, locked or changed profiles. Reopen your vault and try again.',
+    'The web app closed, locked or switched profiles. Reopen your vault in this window.',
   )
 }
 function live() {
@@ -312,8 +362,9 @@ function live() {
   return true
 }
 function label(info) {
-  $('#choose').textContent = info.label + '  ⌄'
-  $('#choose').title = 'Choose web app tab · ' + info.label
+  $('#choose').textContent = info.label
+  $('#choose').title = 'Choose web app tab, ' + info.label
+  $('#choose').setAttribute('aria-label', $('#choose').title)
   $('#stamp').textContent = info.status
 }
 async function connect(choose = false) {
@@ -327,7 +378,7 @@ async function connect(choose = false) {
       tabs.map(async (t) => {
         try {
           const info = await ask(t, 'status')
-          if (info.state === 'open') return { id: t.id, ...info }
+          if (info.state === 'open') return { id: t.id, position: t.index, ...info }
         } catch {}
       }),
     )
@@ -335,17 +386,24 @@ async function connect(choose = false) {
     const options = found.filter(Boolean)
     if (!options.length)
       return promptApp(
-        tabs.length ? 'Unlock your vault' : 'Use your web vault',
+        tabs.length ? 'Unlock your web vault' : 'Open your web vault',
         tabs.length
           ? 'Unlock Phooey Auth in this window, then reopen the extension.'
-          : 'Open Phooey Auth and keep its tab open. Your codes will appear here when you unlock the web app.',
+          : 'Keep Phooey Auth open and unlocked in a tab in this window.',
         tabs[0],
       )
-    if (options.length === 1 && !choose) return await select(options[0])
+    if (options.length === 1 && !choose && !requireChoice) return await select(options[0])
     promptApp('Choose a vault', 'Use one unlocked Phooey Auth tab at a time.', options[0])
     $('#retry').hidden = true
-    for (const option of options) {
+    $('#open').className = 'link'
+    for (const [index, option] of options.entries()) {
       const b = element('button', 'plain', option.label)
+      const duplicate = options.some(
+        (o) => o !== option && o.label === option.label && o.status === option.status,
+      )
+      const status = option.status + (duplicate ? ' · Tab ' + ((option.position ?? index) + 1) : '')
+      b.append(element('small', 'muted', status))
+      b.setAttribute('aria-label', 'Use ' + option.label + ', ' + status)
       b.onclick = () => select(option)
       $('#choices').append(b)
     }
@@ -363,6 +421,7 @@ async function select(option) {
     if (list.state !== 'open' || list.session !== option.session || !Array.isArray(list.rows))
       throw Error()
     source = { id: option.id, session: list.session, revision: list.revision, until: list.until }
+    requireChoice = false
     entries = list.rows
     if (!logosStarted) {
       logosStarted = true
@@ -475,10 +534,12 @@ $('#lock').onclick = async () => {
     const result = await ask(tab, 'lock')
     if (result.state !== 'locked') throw Error()
     if (token === gen)
-      promptApp('Vault locked', 'Unlock Phooey Auth in the web app to see your codes here.', tab)
+      promptApp('Web vault locked', 'Unlock the vault in its tab, then reopen the extension.', tab)
   } catch {
-    if (token === gen)
-      promptApp('Check the web app', 'Couldn’t confirm the lock. Lock the vault in Phooey Auth.', tab)
+    if (token === gen) {
+      promptApp('Lock unconfirmed', 'Lock your vault in the web app in this window.', tab, true)
+      $('#retry').textContent = 'Check connection'
+    }
   }
 }
 filter.oninput = () => {

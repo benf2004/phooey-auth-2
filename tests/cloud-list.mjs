@@ -51,6 +51,9 @@ try {
   })
   await page.route('https://cdn.brandfetch.io/**', (r) => r.abort())
   await signIn(page, password, true)
+  assert(await page.locator('#empty .add').isVisible())
+  assert(await page.locator('#vault nav').isHidden())
+  assert(await page.locator('.tools').isHidden())
   const upload = async (long) => {
     const links = Array.from(
       { length: 3000 },
@@ -68,7 +71,7 @@ try {
       mimeType: 'text/plain',
       buffer: Buffer.from(links),
     })
-    await click(page, 'Review')
+    await click(page, 'Review import')
     await page.waitForFunction(() => document.querySelectorAll('.import-review li').length === 3000)
     await page.click('.transfer-actions .primary')
   }
@@ -87,6 +90,8 @@ try {
         document.querySelector('#status').textContent === 'Synced',
     )
   await synced()
+  assert(await page.locator('#vault nav').isVisible())
+  assert(await page.locator('.tools').isVisible())
   assert.deepEqual(writes, [{ clear: false, signed: true }])
   await page.click('.add')
   await page.fill('dialog [name=issuer]', 'Over limit')

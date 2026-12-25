@@ -37,7 +37,7 @@ try {
   await page.click('.add')
   await page.getByRole('button', { name: 'Import file, QR image or links' }).click()
   await page.fill('dialog [name=links]', links)
-  await page.getByRole('button', { name: 'Review', exact: true }).click()
+  await page.getByRole('button', { name: 'Review import', exact: true }).click()
   await page.waitForFunction(() => document.querySelectorAll('.import-review li').length === 2992)
   await page.getByRole('button', { name: 'Add 2992 accounts' }).click()
   await page.waitForFunction(() => document.querySelectorAll('.row').length === 3000)
